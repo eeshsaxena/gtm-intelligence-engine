@@ -1,0 +1,186 @@
+{
+  "company": "NoBroker",
+  "domain": "nobroker.in",
+  "sector": "PropTech / Real Estate Marketplace",
+  "generated_at": "2026-12-04T10:54:09Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "GCP",
+    "cloud_basis": "named in fetched text (GCP) | fingerprint: GCP: 34.8.106.105 (global), 34.98.82.31 (global) | Server: nginx",
+    "databases": [],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Hosting infrastructure appears to be GCP (inferred from DNS/IP-range fingerprint)",
+      "quote": "Resolved IPs: 34.8.106.105, 34.98.82.31. Match: GCP: 34.8.106.105 (global), 34.98.82.31 (global) | Server: nginx.",
+      "evidence_id": "ev_7527ee1e67",
+      "observed": false,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "cloud",
+        "GCP"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 75,
+    "intent": 2,
+    "confidence_label": "Low",
+    "confidence_score": 0.35,
+    "priority": "Nurture",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Hosting infrastructure appears to be GCP (inferred from DNS/IP-range fingerprint)",
+          "type": "footprint",
+          "tier": "T3",
+          "recency": 0.6,
+          "contribution": 0.036
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.75,
+        "scale_stage": 0.8,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 1.0,
+        "cloud": "GCP"
+      },
+      "confidence": {
+        "best_tier": 0.4,
+        "distinct_sources": 1,
+        "corroboration": 0.0,
+        "verified_quote": true,
+        "inferred_only": true
+      },
+      "priority": "intent=2, confidence=Low, fit=75"
+    }
+  },
+  "hypotheses": [
+    {
+      "from_state": "Google Cloud SQL / BigQuery",
+      "to_state": "Amazon Aurora / Redshift",
+      "rationale": "Footprint points to GCP data services; a cross-cloud move to AWS is the core opportunity."
+    }
+  ],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"NoBroker\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"Resolved IPs: 34.8.106.105, 34.98.82.31. Match: GCP: 34.8.106.105 (global), 34.98.82.31 (global) | Server: nginx.\" (nobroker.in). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "AWS database migration assessment, positioned with the Migration Acceleration Program (MAP) as a funding angle (confirm eligibility with AWS).",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Low-priority watch; re-scan for fresh signals before investing rep time.",
+    "timeframe": "re-scan in 60 days"
+  },
+  "summary": "NoBroker (PropTech / Real Estate Marketplace) shows 1 verified signal(s) relevant to AWS database migration/modernization. Strongest: Hosting infrastructure appears to be GCP (inferred from DNS/IP-range fingerprint). Cloud footprint: GCP. Priority Nurture (intent 2/100, fit 75/100, confidence Low). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://nobroker.in",
+      "title": "Infrastructure fingerprint for nobroker.in",
+      "snippet": "Resolved IPs: 34.8.106.105, 34.98.82.31. Match: GCP: 34.8.106.105 (global), 34.98.82.31 (global) | Server: nginx.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:54:09Z",
+      "id": "ev_7527ee1e67"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://medium.com/feed/nobroker-engineering",
+      "title": "NoBroker Engineering - Medium",
+      "snippet": "Title: \n\nURL Source: https://medium.com/feed/nobroker-engineering\n\nMarkdown Content:\n### [](https://medium.com/nobroker-engineering/building-data-lake-for-analytics-using-apache-hudi-c07322b330b7?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/building-data-lake-for-analytics-using-apache-hudi-c07322b330b7?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/building-data-lake-for-analytics-using-apache-hudi-c07322b330b7?source=rss----2215875b06e9---4)  \nFri, 17 Jun 2022 11:43:24 GMT\n\n### [](https://medium.com/nobroker-engineering/automatic-smart-collage-generation-for-property-images-collager-8ab18a4eb289?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/automatic-smart-collage-generation-for-property-images-collager-8ab18a4eb289?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/automatic-smart-collage-generation-for-property-images-collager-8ab18a4eb289?source=rss----2215875b06e9---4)  \nFri, 29 Apr 2022 14:28:58 GMT\n\n### [](https://medium.com/nobroker-engineering/trino-on-google-kubernetes-engine-big-data-analytics-at-scale-a6cc10458457?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/trino-on-google-kubernetes-engine-big-data-analytics-at-scale-a6cc10458457?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/trino-on-google-kubernetes-engine-big-data-analytics-at-scale-a6cc10458457?source=rss----2215875b06e9---4)  \nFri, 01 Apr 2022 18:27:46 GMT\n\n### [](https://medium.com/nobroker-engineering/flixer-property-video-generation-at-nobroker-com-cbbd8ef6a96e?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/flixer-property-video-generation-at-nobroker-com-cbbd8ef6a96e?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/flixer-property-video-generation-at-nobroker-com-cbbd8ef6a96e?source=rss----2215875b06e9---4)  \nWed, 09 Mar 2022 07:35:23 GMT\n\n### [](https://medium.com/nobroker-engineering/computer-vision-at-consumer-scale-at-nobroker-com-44b523e1d787?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/computer-vision-at-consumer-scale-at-nobroker-com-44b523e1d787?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/computer-vision-at-consumer-scale-at-nobroker-com-44b523e1d787?source=rss----2215875b06e9---4)  \nSun, 29 Aug 2021 14:12:41 GMT\n\n### [](https://medium.com/nobroker-engineering/finding-your-next-home-with-neural-property-embeddings-c42d0bea9011?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/finding-your-next-home-with-neural-property-embeddings-c42d0bea9011?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/finding-your-next-home-with-neural-property-embeddings-c42d0bea9011?source=rss----2215875b06e9---4)  \nSun, 25 Jul 2021 16:57:24 GMT\n\n### [](https://medium.com/nobroker-engineering/uplift-failsafe-http-provider-rule-based-api-engine-fc70e275944d?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/uplift-failsafe-http-provider-rule-based-api-engine-fc70e275944d?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/uplift-failsafe-http-provider-rule-based-api-engine-fc70e275944d?source=rss----2215875b06e9---4)  \nTue, 23 Mar 2021 08:44:31 GMT\n\n### [](https://medium.com/nobroker-engineering/starship-the-data-lake-for-our-next-petabytes-of-data-a-prologue-e339e3caa409?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/starship-the-data-lake-for-our-next-petabytes-of-data-a-prologue-e339e3caa409?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/starship-the-data-lake-for-our-next-petabytes-of-data-a-prologue-e339e3caa409?source=rss----2215875b06e9---4)  \nTue, 24 Nov 2020 17:30:05 GMT\n\n### [](https://medium.com/nobroker-engineering/project-blackbox-our-mysterious-staging-environment-b4c005cf7ab1?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/project-blackbox-our-mysterious-staging-environment-b4c005cf7ab1?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/project-blackbox-our-mysterious-staging-environment-b4c005cf7ab1?source=rss----2215875b06e9---4)  \nFri, 04 Sep 2020 08:29:37 GMT\n\n### [](https://medium.com/nobroker-engineering/web-worker-improve-ui-performance-61592a94cd23?source=rss----2215875b06e9---4)\n\n[https://medium.com/nobroker-engineering/web-worker-improve-ui-performance-61592a94cd23?source=rss----2215875b06e9---4](https://medium.com/nobroker-engineering/web-worker-improve-ui-performance-61592a94cd23?source=rss----2215875b06e9---4)  \nMon, 17 Aug 2020 11:42:13 GMT\n",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:54:09Z",
+      "id": "ev_08d2c0be95"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://www.nobroker.in/",
+      "title": "NoBroker",
+      "snippet": "Lookup for Residential properties for rent,buy,sell in India Without Brokerage.0% Brokerage,100% Genuine Owners. India's #1 Real Estate Property Website Without Brokers. Get Rent Agreement,Packers and Movers,Property Management & Registration Service in India. Owners & NRI can List/Post Property Ad for FREE.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:54:09Z",
+      "id": "ev_7550dfa590"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.nobroker.in/blog",
+      "title": "NoBroker blog url",
+      "snippet": "Real Estate\nLuxury Residential Projects in Mumbai (2026): Prices, Possession Dates and Locations\nDecember 1, 2026 by Amiritha Varshini S\nFirst-Time Home Buyer Benefits in India 2026-27: Government Subsidies, Tax Benefits and Concessions\nDecember 1, 2026 by Amiritha Varshini S\nKarnataka RERA 2026-27: Registration, Fees, Project Status & Complaints\nDecember 1, 2026 by Amiritha Varshini S\nGST on Flat Purchase in India 2026: Rates, Rules, Exemptions and Calculation\nDecember 1, 2026 by Amiritha Varshini S\nGaothan Properties in Maharashtra: Legal Status, Ownership and Buyer Checks 2026-27\nDecember 1, 2026 by Amiritha Varshini S\nDuplex House Explained: Meaning, Types, Benefits and Differences\nDecember 1, 2026 by Amiritha Varshini S\nFlat vs Independent House Comparison for Indian Home Buyers in 2026-27\nDecember 1, 2026 by Amiritha Varshini S\nWhy Should You Invest in Delhi? The Market Drivers\nDecember 1, 2026 by Amiritha Varshini S\nBest Place to Invest in Pune in 2026-2027: Top Localities, Property Rates and Investment Potential\nDecember 1, 2026 by Amiritha Varshini S\nOptimizing Your Real Estate Open House for Results\nIn this guide, we will uncover the intricacies of real estate open houses, examining their purpose, benefits, planning strategies, execution tactics, success stories, and future trends. Let\nNovember 10, 2026 by Ritika Jalan\nReal Estate Agent vs FSBO: Meaning, Cost Benefits & Key Differences in 2026\nNovember 10, 2026 by Lakshmi M\nSelling Occupied vs Vacant House: Meaning, Tips and Legal Considerations in India 2026\nNovember 10, 2026 by Lakshmi M\nCan a Registered GPA Holder Sell the Property in India in 2026\nNovember 2, 2026 by Amiritha Varshini S\nTop 12 Property Selling Apps in India: Fast, Easy, and Efficient in 2026\nNovember 2, 2026 by Amiritha Varshini S\nCapital Gain Account Scheme (CGAS): Features, Benefits, and How to Open an Account in 2026\nNovember 2, 2026 by Amiritha Varshini S\nNoBroker Seller Plans 2026: Relax, Super Relax, Money Back and Property Expert Explained\nJuly 2, 2026 by Amiritha Varshini S\nBoard Resolution for Selling of Property: Format, Process & Legal Guidelines in 2026\nFebruary 9, 2026 by Amiritha Varshini S\nHow to Sell a House in India: House Checklist, and Required Documents in 2026\nFebruary 9, 2026 by Amiritha Varshini S\nWhat is a Rental Appraisal: Meaning, Process, Methods and Benefits for Property Owners, Tenants and Investors in 2026\nFebruary 6, 2026 by Suju\nRenting a House vs Renting an Apartment: Which One is Better?\nJanuary 31, 2025 by Suju\nTypes of Rental Properties: A Guide for Landlords and Tenants\nJanuary 31, 2025 by Suju\nRent Receipt Format: The Key to a Smooth Landlord-Tenant Relationship\nJanuary 31, 2025 by Suju\nHome Services\n10 Common Electrical Problems in Homes & How to Fix or Prevent Them Safely\nA safe and fully functional electrical system is the unseen backbone of any home, powering everything from our lights to our most essential appliances. However, when issues arise, they can\nNovember 10, 2026 by Ritika Jalan\nLight Flickering: Causes, Solutions and Safety Tips for Your Home in 2026\nNovember 2, 2026 by Ritika Jalan\nCeiling Fan Noise Problems: Causes, Easy Fixes and Maintaining Tips in 2026\nNovember 2, 2026 by Ritika Jalan\nBLDC Fans vs Normal Fans: Meaning, Key Difference, Performance and Cost in 2026\nNovember 2, 2026 by Ritika Jalan\nCeiling Fan Not Spinning Properly: Common Reasons and How to Fix Them\nNovember 2, 2026 by Ritika Jalan\nCause of Short Circuit in Homes: Common Reasons, Safety Risks, and Prevention in 2026\nNovember 2, 2026 by Ritika Jalan\nMCB Keeps Tripping: Reasons, Solutions, and Prevention Tips\nNovember 2, 2026 by Ritika Jalan\nTop 10 Smart Touch Switches Brands in India: Types, Price Range and Warranty\nNovember 2, 2026 by Ritika Jalan\nTop 10 MCB Brands In India: Key Features, Types and Price Range in 2026\nNovember 2, 2026 by Ritika Jalan\n10 Dangerous Plants You Should Never Keep at Home for Health & Safety in 2026\nJanuary 26, 2026 by Ritika Jalan\nThe Best Flowering Plants for Indian Winters 2026\nDecember 23, 2025 by Ritika Jalan\nHow to Start a Terrace Garden - Ideas & Design Guide 2026\nDecember 23, 2025 by Ritika Jalan\nHow to Select the Best Indoor Plants for the Bedroom\nDecember 11, 2025 by Ritika Jalan\nHow to Start Your Own Zen Garden: A Simple Guide\nDecember 11, 2025 by Ritika Jalan\nIndoor Gardening Tips & Techniques for Beginners\nDecember 10, 2025 by Ritika Jalan\nIntroducing Your House to Artificial Grass Decor with These Inspiring Ideas\nDecember 10, 2025 by Ritika Jalan\nWhy Kalanchoes Are Good For Your Home, Health and Lifestyle: A Detailed Guide\nDecember 10, 2025 by Ritika Jalan\nBonsai Plant Benefits: Embracing Tranquility and Beauty at Home\nDecember 10, 2025 by Ritika Jalan\nStunning Species of Non-Green Plants That You Can Grow at Home\nDecember 10, 2025 by Ritika Jalan\nOur Cherry-picked List Of The Top 15 Bathroom Plants For Home\nDecember 10, 2025 by Ritika Jalan\nHome Interiors\nCeramic Tiles vs Vitrified Tiles - Understanding the Diffe",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:54:09Z",
+      "id": "ev_4ab43454de"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.nobroker.in/careers",
+      "title": "NoBroker careers url",
+      "snippet": "We ignite opportunities by solving the biggest real-estate problem\nNoBroker was founded by IIT and IIM graduates Amit Kumar Agarwal, Akhil Gupta and Saurabh Garg; because we know brokers don’t add a lot of value in real estate transactions, but still, charge a lot! This is why we work on technology and use it as the backbone to identify and ban brokers, while providing customers with a seamless experience.\nProperty listed on NoBroker\nCumulative App Downloads\nCustomers visited NoBroker\nCustomer Transactions\nWe’re looking for creative hustlers who are as customer-obsessed as we are. Our ideal “Employee” is always looking for innovative ways to relentlessly improve real-estate experience, is passionate about building loyalty amongst our existing user base, and is excited to build products and services that will bring the next million users to the platform.\nWe boast of culture and team that holds a tremendous passion for learning & growth. Every player in our team holds the guts to push the next frontier in technology, to solve the next most challenging problem in the industry, to bring the next greatest value to our users and to our business. In the process you grow in your skills and strengths, grooming yourselves to be the finest in your respective domain.\nWe facilitate an environment that is challenging, meaningful, fulfilling and fun. Fun, according to us is as crucial in a workplace as all the other components. We like to have a good laugh together and indulge in fun and games. We believe that it is all about focusing on the things that make employees happy at work.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:54:09Z",
+      "id": "ev_927bcee86a"
+    }
+  ],
+  "unknowns": [
+    "No specific database engines identified from public sources.",
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "nobroker.in",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "GCP",
+      "ips": [
+        "34.8.106.105",
+        "34.98.82.31"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"NoBroker\" engineering blog database architecture",
+        "\"NoBroker\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"NoBroker\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"NoBroker\" database scaling OR sharding OR outage OR postmortem",
+        "\"NoBroker\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 18,
+      "enriched": 6
+    },
+    "relevance_gate": {
+      "before": 21,
+      "after": 5
+    },
+    "raw_signals": 0,
+    "verified_signals": 1,
+    "rejected_signals": 0
+  }
+}

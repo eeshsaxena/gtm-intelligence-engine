@@ -1,0 +1,12 @@
+# One company name per line. Lines starting with # are ignored.
+# Usage: python run.py --file companies.txt
+Ninjacart
+KreditBee
+Porter
+Rapido
+NoBroker
+Cashfree Payments
+LeadSquared
+Khatabook
+Practo
+Shiprocket

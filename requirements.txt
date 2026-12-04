@@ -1,0 +1,22 @@
+# ---- Core (required) ----
+requests>=2.31
+PyYAML>=6.0
+beautifulsoup4>=4.12
+trafilatura>=1.9
+
+# ---- LLM extraction + synthesis (recommended) ----
+# The pipeline runs WITHOUT this in heuristic mode; with a key it is far better.
+google-genai>=1.0
+
+# ---- Search (optional) ----
+# If TAVILY_API_KEY is unset we fall back to DuckDuckGo (ddgs), then to keyless site probing.
+ddgs>=9.0
+tavily-python>=0.5
+
+# ---- Dashboard ----
+streamlit>=1.40
+pandas>=2.2
+
+# ---- Utilities (optional; graceful fallback if missing) ----
+rapidfuzz>=3.9
+python-dotenv>=1.0

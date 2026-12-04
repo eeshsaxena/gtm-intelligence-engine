@@ -1,0 +1,218 @@
+{
+  "company": "KreditBee",
+  "domain": "kreditbee.in",
+  "sector": "FinTech / Digital Lending (NBFC)",
+  "generated_at": "2026-12-04T10:48:56Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "UNKNOWN",
+    "cloud_basis": "",
+    "databases": [
+      {
+        "name": "PostgreSQL",
+        "managed": "UNKNOWN",
+        "evidence_id": "ev_10ac24c219"
+      }
+    ],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions PostgreSQL",
+      "quote": "Read how KreditBee scaled its PostgreSQL database to handle 20K TPS and saved $350K in projected infrastructure ARR with active-active BDR replication.",
+      "evidence_id": "ev_10ac24c219",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "PostgreSQL",
+        "database"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 73,
+    "intent": 7,
+    "confidence_label": "High",
+    "confidence_score": 1.0,
+    "priority": "Nurture",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Uses/mentions PostgreSQL",
+          "type": "footprint",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.15
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.9,
+        "scale_stage": 0.8,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 0.5,
+        "cloud": "UNKNOWN"
+      },
+      "confidence": {
+        "best_tier": 1.0,
+        "distinct_sources": 1,
+        "corroboration": 0.0,
+        "verified_quote": true,
+        "inferred_only": false
+      },
+      "priority": "intent=7, confidence=High, fit=73"
+    }
+  },
+  "hypotheses": [
+    {
+      "from_state": "Self-managed MySQL/PostgreSQL (EC2/VMs/other cloud)",
+      "to_state": "Amazon Aurora / RDS",
+      "rationale": "Open-source relational engines in use; Aurora/RDS removes operational burden and scales reads."
+    }
+  ],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"KreditBee\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    },
+    {
+      "role": "Head of Data Platform / Infrastructure / SRE Lead",
+      "why": "Feels the operational pain (scaling, reliability) and scopes the technical solution.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"KreditBee\") (\"Data Platform\" OR \"Head of Infrastructure\" OR \"SRE\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"Read how KreditBee scaled its PostgreSQL database to handle 20K TPS and saved $350K in projected infrastructure ARR with active-active BDR replication.\" (www.mydbops.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "A scoped Aurora/RDS (or DocumentDB/OpenSearch) proof-of-concept + Well-Architected data-layer review.",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Low-priority watch; re-scan for fresh signals before investing rep time.",
+    "timeframe": "re-scan in 60 days"
+  },
+  "summary": "KreditBee (FinTech / Digital Lending (NBFC)) shows 1 verified signal(s) relevant to AWS database migration/modernization. Strongest: Uses/mentions PostgreSQL. Cloud footprint: UNKNOWN. Priority Nurture (intent 7/100, fit 73/100, confidence High). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://kreditbee.in",
+      "title": "Infrastructure fingerprint for kreditbee.in",
+      "snippet": "Resolved IPs: 104.19.152.47, 104.19.153.47. Match: Cloudflare edge (cf-ray) -- CDN, not origin; Server: cloudflare.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:48:56Z",
+      "id": "ev_df5b939ba3"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://www.mydbops.com/case-studies/kreditbee-postgresql-database-scaling-case-study",
+      "title": "How KreditBee Scaled PostgreSQL to 20K TPS | Mydbops",
+      "snippet": "Read how KreditBee scaled its PostgreSQL database to handle 20K TPS and saved $350K in projected infrastructure ARR with active-active BDR replication.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:48:56Z",
+      "id": "ev_10ac24c219"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://foundlanes.com/kreditbee-case-study/",
+      "title": "KreditBee Case Study: How a Student-Credit Experiment Became ...",
+      "snippet": "Nov 18, 2026 · KreditBee is a Bengaluru-based digital lending platform that offers instant, paperless personal loans through a mobile app. Founded in 2016 by Madhusudan Ekambaram, Karthikeyan Krishnaswamy and Vivek Veda, it went live in April 2018. This KreditBee case study traces how a small experiment with college students grew into a company valued at $1.5 billion.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:48:56Z",
+      "id": "ev_f1a01d4e6e"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://apis.io/providers/kreditbee/",
+      "title": "Kreditbee | APIs.io Providers",
+      "snippet": "KreditBee is profiled on the APIs.io network. Tagged areas include Company, Financial-Services, Fintech, Lending, and Digital Lending. KreditBee’s developer surface includes engineering blog, support, product news, and 23 more developer resources.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:48:56Z",
+      "id": "ev_80832a34a9"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://www.kreditbee.in/corporate-info",
+      "title": "Corporate Information - KreditBee",
+      "snippet": "Mar 30, 2023 · Learn about KreditBee's corporate information, registered NBFC partners, and company details for our services.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:48:56Z",
+      "id": "ev_ffd7cb4c6a"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.kreditbee.in/blog",
+      "title": "KreditBee blog url",
+      "snippet": "In life, change is the only constant, and sometimes, this means updating your important documents to reflect your current legal name. Whether you’ve recently\nDriving Licence Test Questions and Answers\nPlanning to hit the road but need your driving licence first? The first step is to pass the driving licence test. According to the Motor\nInternational Driving Licence in India - How to Apply Online\nAre you planning to drive while you're abroad? If you love the freedom of exploring foreign cities by car or bike, you'll need\nRTO Office: All about Regional Transport Offices in India\nHave you ever needed to register your vehicle or apply for a driving licence and wondered where to go? This is where the Regional Transport\nHow to Apply for a Driving Licence Online and Offline?\nDriving licence online application is now easier than ever with the advancements in digital services in India. Whether you're applying for the first time\nHow to Pay eChallan Online & Offline?\nHave you received a traffic fine and are wondering how to pay it quickly and easily? Traffic violations are common in India, and many drivers\nHow to Add Your Spouse's Name to Your Passport?\nA passport is an essential travel document for international travel and various official purposes. Because of its importance, you might need to update your passport\nRejection of Passport Application in India\nA passport is an essential document, serving not only as a travel credential but also as vital proof of identity and address. It plays a\nLost or Damaged Passports\nA passport is an indispensable travel document for Indian citizens. It's a gateway to exploring the world, but losing or damaging this essential piece\nA Guide to Parivahan Sewa Services\nTechnology has made our lives easier, and Parivahan Sewa is a prime example. Launched by the Government of India, this digital platform provides a convenient,",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:48:56Z",
+      "id": "ev_78158b75e6"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.kreditbee.in/careers",
+      "title": "KreditBee careers url",
+      "snippet": "Title: Career Opportunities With Us  | KreditBee\n\nURL Source: https://www.kreditbee.in/careers\n\nMarkdown Content:\n## Current Openings\n\n  \n\nSoftware-Developer\n\n1 Open Role(s)\n\nData Engineer\n\n1 Open Role(s)\n\nTeam Lead\n\n1 Open Role(s)\n\nAutomation Test Engineer\"\n\n1 Open Role(s)\n\nExcited to work with us... but don’t see your position listed?\n\nLet us know how you stand out from the crowd!\n\n  \n\n## Our Team\n\nThe KreditBee team consists of a diverse talent pool, where each skill set is acknowledged and encouraged. With our dynamic environment, you can expand beyond your department and benefit from a cross-functioning learning experience.\nOur founding team consists of talented individuals from the top prestigious institutions of India such as IIT, IIM, and NUS. Our team has identified and strives toward fulfilling the highly under-served need for the urgent personal finance requirements of young professionals.\n\n## Perks and Benefits\n\n![Image 1](https://kb-serve-img.gumlet.io/krazybee/kreditbee_in/growth_zTWBxYaUAl.png?auto=format&fit=crop&ixlib=react-8.6.4&w=1446)\n\nQuick Growth\n\nExciting opportunities to grow across roles\n\n![Image 2](https://kb-serve-img.gumlet.io/krazybee/kreditbee_in/challenges_FtQ3bBJSzd.png?auto=format&fit=crop&ixlib=react-8.6.4&w=1446)\n\nConstructive Challenges\n\nSolve problems creatively in the evolving fintech industry\n\n![Image 3](https://kb-serve-img.gumlet.io/krazybee/kreditbee_in/insurance_qKqoMcB0_W.png?auto=format&fit=crop&ixlib=react-8.6.4&w=1446)\n\nMedical Insurance\n\nReliable medical coverage for you and your family\n\n![Image 4](https://kb-serve-img.gumlet.io/krazybee/kreditbee_in/events_4pLALTiFXh.png?auto=format&fit=crop&ixlib=react-8.6.4&w=1446)\n\nTeam Events\n\nBecause it’s important to have fun at work\n\n![Image 5](https://kb-serve-img.gumlet.io/krazybee/kreditbee_in/location_EhuoSboEri.png?auto=format&fit=crop&ixlib=react-8.6.4&w=1446)\n\nMultiple Locations\n\nDedicated offices for different functions\n\n![Image 6](https://kb-serve-img.gumlet.io/krazybee/kreditbee_in/culture_C9-lh7mOgz.png?auto=format&fit=crop&ixlib=react-8.6.4&w=1446)\n\nDynamic Work Culture\n\nWe believe in a healthy work-life balance with ever-increasing growth opportunities.\n",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:48:56Z",
+      "id": "ev_5fff3b6b98"
+    }
+  ],
+  "unknowns": [
+    "Cloud provider could not be determined from public sources.",
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "kreditbee.in",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "UNKNOWN",
+      "ips": [
+        "104.19.152.47",
+        "104.19.153.47"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"KreditBee\" engineering blog database architecture",
+        "\"KreditBee\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"KreditBee\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"KreditBee\" database scaling OR sharding OR outage OR postmortem",
+        "\"KreditBee\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 20,
+      "enriched": 5
+    },
+    "relevance_gate": {
+      "before": 23,
+      "after": 7
+    },
+    "raw_signals": 1,
+    "verified_signals": 1,
+    "rejected_signals": 0
+  }
+}

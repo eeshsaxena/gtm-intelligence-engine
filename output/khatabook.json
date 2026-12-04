@@ -1,0 +1,164 @@
+{
+  "company": "Khatabook",
+  "domain": "khatabook.com",
+  "sector": "FinTech / SMB Bookkeeping",
+  "generated_at": "2026-12-04T14:01:45Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "AWS",
+    "cloud_basis": "named in fetched text (AWS) | fingerprint: AWS: 13.235.3.169 (ap-south-1), 18.164.202.120 (GLOBAL), 18.164.202.60 (GLOBAL) | CloudFront (AWS CDN) in response headers; Server: AmazonS3",
+    "databases": [],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+      "quote": "Resolved IPs: 104.18.2.230, 104.18.3.230, 13.235.3.169, 18.164.202.120, 18.164.202.60, 18.164.202.71, 18.164.202.82, 52.66.73.173. Match: AWS: 13.235.3.169 (ap-south-1), 18.164.202.120 (GLOBAL), 18.16",
+      "evidence_id": "ev_8142b6cd31",
+      "observed": false,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "cloud",
+        "AWS"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 60,
+    "intent": 2,
+    "confidence_label": "Low",
+    "confidence_score": 0.35,
+    "priority": "Nurture",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+          "type": "footprint",
+          "tier": "T3",
+          "recency": 0.6,
+          "contribution": 0.036
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.8,
+        "scale_stage": 0.6,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 0.3,
+        "cloud": "AWS"
+      },
+      "confidence": {
+        "best_tier": 0.4,
+        "distinct_sources": 1,
+        "corroboration": 0.0,
+        "verified_quote": true,
+        "inferred_only": true
+      },
+      "priority": "intent=2, confidence=Low, fit=60"
+    }
+  },
+  "hypotheses": [],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Khatabook\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"Resolved IPs: 104.18.2.230, 104.18.3.230, 13.235.3.169, 18.164.202.120, 18.164.202.60, 18.164.202.71, 18.164.202.82, 52.66.73.173. Match: AWS: 13.235.3.169 (ap-south-1), 18.164.202.120 (GLOBAL), 18.16\" (khatabook.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "A short discovery call + Well-Architected data-layer review to qualify the opportunity.",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Low-priority watch; re-scan for fresh signals before investing rep time.",
+    "timeframe": "re-scan in 60 days"
+  },
+  "summary": "Khatabook (FinTech / SMB Bookkeeping) shows 1 verified signal(s) relevant to AWS database migration/modernization. Strongest: Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint). Cloud footprint: AWS. Priority Nurture (intent 2/100, fit 60/100, confidence Low). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://khatabook.com",
+      "title": "Infrastructure fingerprint for khatabook.com",
+      "snippet": "Resolved IPs: 104.18.2.230, 104.18.3.230, 13.235.3.169, 18.164.202.120, 18.164.202.60, 18.164.202.71, 18.164.202.82, 52.66.73.173. Match: AWS: 13.235.3.169 (ap-south-1), 18.164.202.120 (GLOBAL), 18.164.202.60 (GLOBAL) | CloudFront (AWS CDN) in response headers; Server: AmazonS3.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:01:45Z",
+      "id": "ev_8142b6cd31"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://khatabook.com/blog",
+      "title": "Khatabook blog url",
+      "snippet": "Home\n(current)\nAbout Us\nNewsroom\nJoin Us\nBlog\nCategory\nGold Rate\nBusiness Loans\nMoney Management\nAccounting and Inventory\nKhatabook\nব্য়ৱসায়িক কিটিপ\nਬਿਜਨਸ ਟਿਪਸ\nব্যবসায়িক টিপস\nIncome Tax\nTally\nHSN Code List and GST Rate Finder\nTrademark Classes & Registration\nGold Investments\nNews\nImport & Export\nGST\nBusiness Tips\nPayroll & Salary\nCredit Score & CIBIL\nPayment Management\nSuccess Stories\nBusiness Growth\nCalculators\nGST Calculator\nHRA Exemption Calculator\nPF Calculator\nBusiness Loan Emi Calculator\nGratuity Calculator\nPPF Calculator\nEMI Calculator\nLoan Amount Calculator\nLoan Tenure Calculator\nSimple Interest Calculator\nEPF Calculator\nSalary Calculator\nHSN Code List & GST Rate Finder\nNPS Calculator\nIncome Tax Calculator\nContact Us\nLogin\nAll\nGold Rate\nAccounting and Inventory\nTally\nGST\nBusiness Tips\nView More\nBusiness Loans\nMoney Management\nKhatabook\nব্য়ৱসায়িক কিটিপ\nਬਿਜਨਸ ਟਿਪਸ\nব্যবসায়িক টিপস\nIncome Tax\nHSN Code List and GST Rate Finder\nTrademark Classes & Registration\nGold Investments\nNews\nImport & Export\nPayroll & Salary\nCredit Score & CIBIL\nPayment Management\nSuccess Stories\nBusiness Growth\nಕನ್ನಡ\nతెలుగు\nमराठी\nଓଡିଆ\nગુજરાતી\nবাংলা\nമലയാളം\nEnglish\nਪੰਜਾਬੀ\nहिन्दी\nঅসমীয়া\nதமிழ்\nಕನ್ನಡ\nతెలుగు\nमराठी\nଓଡିଆ\nગુજરાતી\nবাংলা\nമലയാളം\nEnglish\nਪੰਜਾਬੀ\nहिन्दी\nঅসমীয়া\nதமிழ்\nPopular Blogs\nSeptember 6, 2023\nGST on Flat Maintenance Charges - All Your Questions Answer…\nSeptember 6, 2023\nIs GST Registration Mandatory for Small Businesses?\nSeptember 6, 2023\nRevised GST Rates As Per Budget 2023\nSeptember 6, 2023\nComparison and Reconciliation Between GSTR-3B and GSTR-1\nSeptember 5, 2023\nGSTR 3 Return Filing: Format, Eligibility & Rules\nSeptember 5, 2023\nThe Ultimate Guide to AI Vocal Removers: A Deep Dive into M…\nSeptember 5, 2023\nIs GST Applicable on Commission and Brokerage?\nSeptember 6, 2023\nKey Difference Between GSTR-2A and GSTR-2B\nSeptember 6, 2023\nAll About GST Exemption on Sanitary Napkins\nSeptember 5, 2023\nGSTR 5 Return Filing for Non-Resident Taxable Person\nLatest Blogs\nSeptember 6, 2023\nGST on Flat Maintenance Charges - All Your Questions Answered\nRead More\nCopy to clipboard\nShare It Via\nTwitter\nFacebook\nLinkedin\nWhatsapp\nCopy to clipboard\nCopy Link\nSeptember 6, 2023\nGST on Flat Maintenance Charges - All Your Questions Answer…\nRead More\nSeptember 6, 2023\nIs GST Registration Mandatory for Small Businesses?\nRead More\nCopy to clipboard\nShare It Via\nTwitter\nFacebook\nLinkedin\nWhatsapp\nCopy to clipboard\nCopy Link\nSeptember 6, 2023\nIs GST Registration Mandatory for Small Businesses?\nRead More\nSeptember 6, 2023\nAll About GST Exemption on Sanitary Napkins\nRead More\nCopy to clipboard\nShare It Via\nTwitter\nFacebook\nLinkedin\nWhatsapp\nCopy to clipboard\nCopy Link\nSeptember 6, 2023\nAll About GST Exemption on Sanitary Napkins\nRead More\nSeptember 6, 2023\nRevised GST Rates As Per Budget 2023\nRead More\nCopy to clipboard\nShare It Via\nTwitter\nFacebook\nLinkedin\nWhatsapp\nCopy to clipboard\nCopy Link\nSeptember 6, 2023\nRevised GST Rates As Per Budget 2023\nRead More\nSeptember 6, 2023\nComparison and Reconciliation Between GSTR-3B and GSTR-1\nRead More\nCopy to clipboard\nShare It Via\nTwitter\nFacebook\nLinkedin\nWhatsapp\nCopy to clipboard\nCopy Link\nSeptember 6, 2023\nComparison and Reconciliation Between GSTR-3B and GSTR-1\nRead More\nPrevious Page\n1\n2\n3\n..\n587\n1\n2\n3\n4\n5\n6\n......\n587\nNext Page",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:01:45Z",
+      "id": "ev_585bffd3c4"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://khatabook.com/careers",
+      "title": "Khatabook careers url",
+      "snippet": "Experience the scale and challenges never faced before - billions of mobile phone users who just started using the internet. Solve unique design, tech and product challenges. There will never be a dull moment at KhataBook!\nExperience the scale and challenges never faced before - billions of mobile phone users who just started using the internet. Solve unique design, tech and product challenges. There will never be a dull moment at Khatabook!\nView Openings\nAt Khatabook, you will be working with passionate, experienced and amazing teammates who provide honest, loving feedback, and managers who are invested in helping you achieve your goals.\nEver daydream about your perfect job?\nThe benefits probably look a lot like this.\nLunch on the house\nUnlimited leaves policy\nFree & anonymous therapy sessions\nCool Office Parties\nInterested in working together? We are too! We're hiring across several positions.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:01:45Z",
+      "id": "ev_7b98e52226"
+    }
+  ],
+  "unknowns": [
+    "No specific database engines identified from public sources.",
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "khatabook.com",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "AWS",
+      "ips": [
+        "104.18.2.230",
+        "104.18.3.230",
+        "13.235.3.169",
+        "18.164.202.120",
+        "18.164.202.60",
+        "18.164.202.71"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"Khatabook\" engineering blog database architecture",
+        "\"Khatabook\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"Khatabook\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"Khatabook\" database scaling OR sharding OR outage OR postmortem",
+        "\"Khatabook\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 16,
+      "enriched": 3
+    },
+    "relevance_gate": {
+      "before": 19,
+      "after": 3
+    },
+    "raw_signals": 0,
+    "verified_signals": 1,
+    "rejected_signals": 0
+  }
+}

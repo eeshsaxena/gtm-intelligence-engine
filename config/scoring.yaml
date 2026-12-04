@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+# DETERMINISTIC SCORING CONFIG
+# The LLM extracts facts; THIS FILE decides the numbers. Nothing here is a
+# black box -- every weight is inspectable and every score ships with a
+# "breakdown" so a seller can see exactly why a company ranked where it did.
+# ---------------------------------------------------------------------------
+
+# Trust by WHERE the evidence came from.
+source_tiers:
+  T1: 1.00    # first-party: their own job post, engineering blog, official case study
+  T2: 0.70    # reputable press / vendor-partner page
+  T3: 0.40    # inference / aggregator / infra fingerprint
+  T4: 0.15    # unverified
+
+# Recency decay. effective = strength * 0.5 ** (age_days / half_life_days)
+# A hiring signal goes stale fast; a funding round stays relevant for months.
+recency_half_life_days:
+  footprint: 365
+  pain: 90
+  trigger: 180
+  negative: 365
+  fit: 540
+default_half_life_days: 180
+
+# Base contribution of each signal TYPE to the INTENT score (migration/modernization
+# likelihood). Negative signals SUBTRACT (e.g. "already on Aurora" => optimization, not migration).
+intent_weights:
+  pain: 1.00
+  trigger: 0.70
+  footprint: 0.50
+  negative: -1.20
+  fit: 0.00
+
+# Observed (explicitly stated) evidence counts more than inferred.
+observation_multiplier:
+  observed: 1.00
+  inferred: 0.60
+
+# INTENT normalisation: sum of decayed weighted signals is squashed to 0..100.
+# intent = 100 * (1 - exp(-k * weighted_sum)); higher k = saturates faster.
+intent_saturation_k: 0.45
+
+# FIT (commercial relevance) is a 0..1 blend of priors + discovered footprint.
+fit_weights:
+  data_intensity: 0.35      # how DB/data-heavy the business is
+  scale_stage: 0.30         # funding stage / headcount / user scale
+  aws_affinity: 0.20        # already partly on AWS / AWS-friendly
+  non_aws_footprint: 0.15   # on GCP/Azure/on-prem = headroom to migrate TO AWS
+
+# CONFIDENCE blends corroboration, verification and observed-vs-inferred.
+confidence:
+  corroboration_bonus: 0.15   # per independent corroborating source
+  max_corroboration: 2
+  verified_quote_bonus: 0.10
+  inferred_penalty: 0.15
+  thresholds: {high: 0.75, medium: 0.45}   # below medium => Low
+
+# PRIORITY = f(intent, confidence) nudged by fit.
+priority:
+  intent_hot: 60
+  intent_warm: 35
+  # Resolved in code into: Hot / Warm / Nurture / No-signal

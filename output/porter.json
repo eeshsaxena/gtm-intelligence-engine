@@ -1,0 +1,241 @@
+{
+  "company": "Porter",
+  "domain": "theporter.in",
+  "sector": "Intra-city Logistics / Mobility",
+  "generated_at": "2026-12-04T10:51:01Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "Multi-cloud",
+    "cloud_basis": "named in fetched text (Multi-cloud)",
+    "databases": [
+      {
+        "name": "Amazon RDS",
+        "managed": "UNKNOWN",
+        "evidence_id": "ev_8da786b521"
+      }
+    ],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions Amazon RDS",
+      "quote": "The company combines AWS services like Amazon Elastic Compute Cloud (EC2), Amazon Relational Database Service (RDS), and Amazon Elastic Kubernetes Service (EKS) with a streamlined developer experience that removes the operational burden of ",
+      "evidence_id": "ev_8da786b521",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "Amazon RDS",
+        "database"
+      ]
+    },
+    {
+      "type": "negative",
+      "claim": "Already uses an AWS-managed database (Amazon RDS) -- optimization/expansion, not a migration",
+      "quote": "From YC to AWS: Porter simplifies infrastructure for scaling startups\nby AWS | 22 April 2026\nPorter gives startups simple DevOps without sacrificing infrastruct",
+      "evidence_id": "ev_8da786b521",
+      "observed": true,
+      "strength": 0.7,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "already-aws",
+        "Amazon RDS"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 77,
+    "intent": 0,
+    "confidence_label": "High",
+    "confidence_score": 0.8,
+    "priority": "No-signal",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Uses/mentions Amazon RDS",
+          "type": "footprint",
+          "tier": "T2",
+          "recency": 0.6,
+          "contribution": 0.105
+        },
+        {
+          "claim": "Already uses an AWS-managed database (Amazon RDS) -- optimization/expansion, not a migration",
+          "type": "negative",
+          "tier": "T2",
+          "recency": 0.6,
+          "contribution": -0.353
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.8,
+        "scale_stage": 0.8,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 1.0,
+        "cloud": "MULTI-CLOUD"
+      },
+      "confidence": {
+        "best_tier": 0.7,
+        "distinct_sources": 1,
+        "corroboration": 0.0,
+        "verified_quote": true,
+        "inferred_only": false
+      },
+      "priority": "intent=0, confidence=High, fit=77"
+    }
+  },
+  "hypotheses": [],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Porter\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    },
+    {
+      "role": "Head of Data Platform / Infrastructure / SRE Lead",
+      "why": "Feels the operational pain (scaling, reliability) and scopes the technical solution.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Porter\") (\"Data Platform\" OR \"Head of Infrastructure\" OR \"SRE\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"From YC to AWS: Porter simplifies infrastructure for scaling startups\nby AWS | 22 April 2026\nPorter gives startups simple DevOps without sacrificing infrastruct\" (aws.amazon.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "AWS database migration assessment, positioned with the Migration Acceleration Program (MAP) as a funding angle (confirm eligibility with AWS).",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "No outreach warranted on data-migration grounds; re-scan periodically.",
+    "timeframe": "re-scan in 90 days"
+  },
+  "summary": "Porter (Intra-city Logistics / Mobility) shows 2 verified signal(s) relevant to AWS database migration/modernization. Strongest: Already uses an AWS-managed database (Amazon RDS) -- optimization/expansion, not a migration. Cloud footprint: Multi-cloud. Priority No-signal (intent 0/100, fit 77/100, confidence High). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://theporter.in",
+      "title": "Infrastructure fingerprint for theporter.in",
+      "snippet": "Resolved IPs: 23.212.0.111, 23.212.0.114. Match: no conclusive signal.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:51:00Z",
+      "id": "ev_c19fcdca08"
+    },
+    {
+      "source_type": "search",
+      "tier": "T3",
+      "url": "https://portereng.com/",
+      "title": "Porter Engineering",
+      "snippet": "Porter Optimization and Process Control systems, running in many sawmills in Canada, the US, and New Zealand, are available for Transverse and Lineal Log Bucking applications, for Primary Breakdown machines such as Sharp Chains, Canters, and End-Doggers as well as Horizontal and Vertical Shape Sawing Gangs.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:51:00Z",
+      "id": "ev_3e7ba158f9"
+    },
+    {
+      "source_type": "case_study",
+      "tier": "T2",
+      "url": "https://aws.amazon.com/aws-startups/learn/from-yc-to-aws-porter-simplifies-infrastructure-for-scaling-startups/",
+      "title": "From YC to AWS: Porter simplifies infrastructure for scaling ...",
+      "snippet": "From YC to AWS: Porter simplifies infrastructure for scaling startups\nby AWS | 22 April 2026\nPorter gives startups simple DevOps without sacrificing infrastructure control on AWS\nEarly-stage startups rely on cloud infrastructure as a foundation for growth, but many lack the resources to manage it effectively. Automated DevOps platforms or PaaS exist, but as companies scale, what once enabled fast deployment can become restrictive, driving up costs and limiting flexibility. Many teams find themselves caught between ease of use and control. Porter, a pioneering Y Combinator (YC) startup, is helping startups simplify DevOps while maintaining ownership of their infrastructure.\nTogether with Amazon Web Services (AWS), Porter is redefining how startups adopt and scale on cloud infrastructure. The company combines AWS services like Amazon Elastic Compute Cloud (EC2), Amazon Relational Database Service (RDS), and Amazon Elastic Kubernetes Service (EKS) with a streamlined developer experience that removes the operational burden of managing complex systems without sacrificing control.\nEase of use without giving up the keys\nFounded in 2020 by CEO Justin Rhee, Porter simplifies how startups deploy and manage applications in any cloud, allowing them to scale effortlessly without DevOps overhead. The platform handles everything from infrastructure setup to CI/CD and autoscaling, helping startups focus on their product while building their business on battle-tested, enterprise-grade infrastructure. “Like many early-stage startups, we pivoted around before keying in on what we’re doing now,” says Rhee. “During that time, we were spending a lot of time managing our own infrastructure and asking ourselves if we needed to hire engineers to do this for us.” That experience led the Porter team to become the company they are today.\nWhile some startups may lack the technical knowledge to manage their own infrastructure, most Porter customers simply have more pressing priorities. “There’s actually an inverse correlation where our users with the most DevOps experience, who have set up and managed infrastructure at very large companies, are the ones most likely to recognize the benefits of using a service like ours,” says Rhee. “Instead of hiring DevOps engineers or consultants, they can use Porter in combination with their cloud provider of choice.”\n“Unlike our competitors, we don’t resell infrastructure at a marked-up cost,” says Rhee. On Porter, ease of use and ownership of infrastructure aren’t mutually exclusive and there’s no trade-off between simplicity and control. Alternative automated DevOps solutions have a ceiling for most startups because, once a company reaches a certain scale, control over infrastructure becomes increasingly important. “For startups of a certain scale, all roads lead to a hyperscaler like AWS,” says Rhee. “Inevitably, there’s a time when you need that ownership for cost, performance, and reliability reasons.”\nBuilding in a bubble and playing the long game\nFresh out of school, the Porter founding team participated in YC’s S20 batch. “It was the ideal way for us to gain exposure to other startups. We were constantly talking to other founders within this very densely connected community,” says Rhee. “Y Combinator’s motto is to make something people want and the advantage of building a dev tool for startups is that our audience was right there.” But Porter’s YC experience was unique from the norm, as it coincided with the COVID-19 pandemic, which forced all aspects of the incubator online. “Everything was remote, including Demo Day,” says Rhee. “It definitely changed the dynamic a bit. You don’t get that same in-person energy, but it actually made it easier in to connect with more people because everything was happening online.”\n“Demo Day itself was a pretty surreal experience,” says Rhee. “You’re presenting in front of hundreds if not thousands of investors and it’s the culmination of everything you’ve been working on during the batch. At the same time, there was a realization that Demo Day is not the finish line, it’s just the beginning of the next phase. We got a lot of inbound interest but ultimately you still have to go out and build something people want. It’s exciting and validating but reinforces the fact that this is just step one, and there’s a lot more work to do.”\n“It’s a long game,” says Rhee. “As a founder, it’s important to experience how brutally hard it can be. You’re trying a lot of things, building pain tolerance and acquiring scar tissue as you try and stitch it all together.” While Porter was always building products in the infrastructure space, but with every pivot, the team accrued knowledge, gained a deeper understanding of what their customers wanted, and brought themselves closer to their current offering. “I don’t know if there’s a world where we would have converged on our current position without having had those initial missteps,” says Rhee.\nA collaboration that serves every ",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:51:00Z",
+      "id": "ev_8da786b521"
+    },
+    {
+      "source_type": "search",
+      "tier": "T3",
+      "url": "https://www.ycombinator.com/companies/porter",
+      "title": "Porter: Easiest way to deploy on AWS/GCP/Azure | Y Combinator",
+      "snippet": "Jul 30, 2021 · Porter is the easiest way to deploy and scale your applications on AWS, Azure, and GCP. Connect your own cloud account, and Porter will provision and manage the underlying infrastructure for you - simply point at your repository and Porter will handle the rest, from building your application to autoscaling it. Under the hood, Porter manages the same kind of infrastructure that growth-stage ...",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:51:00Z",
+      "id": "ev_ead3b4465c"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://theporter.in/blog",
+      "title": "Porter blog url",
+      "snippet": "Porter is a leading logistics service provider offering a wide range of transportation solutions. With Porter, you can transport goods reliably. With its vast operations in 22 Indian cities, including cities like Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Ahmedabad, Pune, Surat, Jaipur and Kolkata, Porter makes transport easy.\nLooking for on-demand transport services for business or personal needs? Transport your goods and consignments via a mini-truck, tempo or two-wheeler. Reliable moving of your goods is now just a click away. Download Porter now!\nIn its 10 years of operation, Porter has transformed logistics, handling everything from goods (e.g., a pin) to large moves (e.g., relocating a penthouse). Key offerings include:\n- On-demand goods transport services via Trucks and Two-Wheelers: From commercial goods to personal goods, our on-demand vehicles offer efficient, cost-effective, and reliable transport solutions. Choose from mini trucks, tempos, EVs, and two-wheelers to transport goods effortlessly across the city—anytime, anywhere.\n- Porter Enterprise: A complete logistics partner for businesses, offering smart solutions for bulk transportation, distribution, and supply chain management.\n- Porter Packers & Movers: Professional packing and moving services designed for hassle-free relocation of homes\nFollow these simple steps to start leveraging Hassle-free goods transportation services from Porter:\n- Download the Porter app\n- Choose the service you want to use\n- Select your pick-up and drop location\n- Add any extra stops, if applicable\n- Choose the most appropriate vehicle type as per your requirements (2wheeler, three-wheelers or trucks)\n- Select the type of goods you’re sending\n- Choose your payment method\n- Click on “Book Now” and your vehicle is on its way!\nPornographic material, Dry ice used for packaging or temperature control, Human corpses, organs, or body parts, Flammable items (firecrackers, oil cans, adhesives, paint cans), explosives (arms, ammunition, fireworks, flares, gunpowder, airbag inflators), Fire extinguishers, Alcohol, tobacco, medicines, drugs, contraband, narcotics, psychotropic substances, poisonous goods, toxic and infectious items, Passports, antiques, works of art, High-capacity batteries such as car batteries, generator batteries, machinery parts containing oil, grease, fuel, or batteries, Corrosive items such as acids, chemicals, etc., Radioactive material, Fragile items, LEDs, LCDs, plasma, OLED, and any kind of television screens, Liquid product, Expensive electronics, mobile phones, iPads, laptops, smart watches, etc., Livestock, Pets and animals, Platinum, gold, silver, jewelry, gems, precious and semi-precious metals or stones in any form, articles such as stamps and articles like coins, banknotes, currency notes, Sodexo or securities of any kind payable to bearer, traveler’s cheques, credit/debit/ATM cards, Gambling devices, lottery tickets, Any diagnostic specimens, hazardous or bio-medical waste, Sensitive documents.\nThe charges for goods transportation services by truck and two-wheelers are based on the number of kilometres travelled and the type of vehicle chosen and this differs from point to point. You can also check the estimate tab on the Porter website to get an exact idea of your final fare amount. Alternatively, the final fare amount can be determined when making the booking on the app.\nYes, Porter caters to all kinds of house shifting needs through Porter Packers & Movers. If you have an immediate moving requirement, we also have the option to hire a mini truck with labour. Intracity shifting services through Porter Packers and Movers is available in Mumbai, Delhi NCR, Bangalore, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Surat, Coimbatore, Indore, Jaipur, Lucknow and Nagpur. Intercity Packers and Movers services can be availed between any of the following cities - Mumbai, Delhi NCR, Bangalore, Hyderabad, Chennai, Pune, Kolkata and Ahmedabad. If you don’t see your city in the above list, don’t worry; the service will be launching soon in other cities. To enquire about Porter Packers and Movers or avail the service, call 4410 4410 (add your city code).\nFrom a pin to an entire house, we will help transport anything, anywhere, anytime. However, Porter does not help in the transportation of prohibited goods.\nWhen choosing on-demand goods transport services via trucks and two-wheelers, transportation takes place via road. The distance and traffic play a major role in determining the transport time.\nPorter does not provide vehicles on contract basis. We provide on-demand availability of mini trucks like Tata Ace. For bulk orders and frequent uses, we provide Porter Enterprise service with one app-multi-city-mutli user access.\nPorter's APIs are simple to integrate and use. The simple layouts will be easily adaptable and will start creating orders directly from your order management system.\nAn API Integration with Porter helps companies with webhook update",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:51:00Z",
+      "id": "ev_956e138ced"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://theporter.in/careers",
+      "title": "Porter careers url",
+      "snippet": "Porter is a leading logistics service provider offering a wide range of transportation solutions. With Porter, you can transport goods reliably. With its vast operations in 22 Indian cities, including cities like Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Ahmedabad, Pune, Surat, Jaipur and Kolkata, Porter makes transport easy.\nLooking for on-demand transport services for business or personal needs? Transport your goods and consignments via a mini-truck, tempo or two-wheeler. Reliable moving of your goods is now just a click away. Download Porter now!\nIn its 10 years of operation, Porter has transformed logistics, handling everything from goods (e.g., a pin) to large moves (e.g., relocating a penthouse). Key offerings include:\n- On-demand goods transport services via Trucks and Two-Wheelers: From commercial goods to personal goods, our on-demand vehicles offer efficient, cost-effective, and reliable transport solutions. Choose from mini trucks, tempos, EVs, and two-wheelers to transport goods effortlessly across the city—anytime, anywhere.\n- Porter Enterprise: A complete logistics partner for businesses, offering smart solutions for bulk transportation, distribution, and supply chain management.\n- Porter Packers & Movers: Professional packing and moving services designed for hassle-free relocation of homes\nFollow these simple steps to start leveraging Hassle-free goods transportation services from Porter:\n- Download the Porter app\n- Choose the service you want to use\n- Select your pick-up and drop location\n- Add any extra stops, if applicable\n- Choose the most appropriate vehicle type as per your requirements (2wheeler, three-wheelers or trucks)\n- Select the type of goods you’re sending\n- Choose your payment method\n- Click on “Book Now” and your vehicle is on its way!\nPornographic material, Dry ice used for packaging or temperature control, Human corpses, organs, or body parts, Flammable items (firecrackers, oil cans, adhesives, paint cans), explosives (arms, ammunition, fireworks, flares, gunpowder, airbag inflators), Fire extinguishers, Alcohol, tobacco, medicines, drugs, contraband, narcotics, psychotropic substances, poisonous goods, toxic and infectious items, Passports, antiques, works of art, High-capacity batteries such as car batteries, generator batteries, machinery parts containing oil, grease, fuel, or batteries, Corrosive items such as acids, chemicals, etc., Radioactive material, Fragile items, LEDs, LCDs, plasma, OLED, and any kind of television screens, Liquid product, Expensive electronics, mobile phones, iPads, laptops, smart watches, etc., Livestock, Pets and animals, Platinum, gold, silver, jewelry, gems, precious and semi-precious metals or stones in any form, articles such as stamps and articles like coins, banknotes, currency notes, Sodexo or securities of any kind payable to bearer, traveler’s cheques, credit/debit/ATM cards, Gambling devices, lottery tickets, Any diagnostic specimens, hazardous or bio-medical waste, Sensitive documents.\nThe charges for goods transportation services by truck and two-wheelers are based on the number of kilometres travelled and the type of vehicle chosen and this differs from point to point. You can also check the estimate tab on the Porter website to get an exact idea of your final fare amount. Alternatively, the final fare amount can be determined when making the booking on the app.\nYes, Porter caters to all kinds of house shifting needs through Porter Packers & Movers. If you have an immediate moving requirement, we also have the option to hire a mini truck with labour. Intracity shifting services through Porter Packers and Movers is available in Mumbai, Delhi NCR, Bangalore, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Surat, Coimbatore, Indore, Jaipur, Lucknow and Nagpur. Intercity Packers and Movers services can be availed between any of the following cities - Mumbai, Delhi NCR, Bangalore, Hyderabad, Chennai, Pune, Kolkata and Ahmedabad. If you don’t see your city in the above list, don’t worry; the service will be launching soon in other cities. To enquire about Porter Packers and Movers or avail the service, call 4410 4410 (add your city code).\nFrom a pin to an entire house, we will help transport anything, anywhere, anytime. However, Porter does not help in the transportation of prohibited goods.\nWhen choosing on-demand goods transport services via trucks and two-wheelers, transportation takes place via road. The distance and traffic play a major role in determining the transport time.\nPorter does not provide vehicles on contract basis. We provide on-demand availability of mini trucks like Tata Ace. For bulk orders and frequent uses, we provide Porter Enterprise service with one app-multi-city-mutli user access.\nPorter's APIs are simple to integrate and use. The simple layouts will be easily adaptable and will start creating orders directly from your order management system.\nAn API Integration with Porter helps companies with webhook update",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:51:00Z",
+      "id": "ev_7d7cd9f17e"
+    }
+  ],
+  "unknowns": [
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [
+    {
+      "type": "trigger",
+      "claim": "Signal of data-layer change/pain ('migrat')",
+      "quote": "“We were helping a lot of customers migrate off of services like Heroku to AWS and it was while speaking to the AWS account managers overseeing those migrations that we realized there was this obvious synergy between both companies,” says R",
+      "evidence_id": "ev_8da786b521",
+      "reason": "quote not found verbatim in fetched source"
+    }
+  ],
+  "collection_log": {
+    "domain": "theporter.in",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "UNKNOWN",
+      "ips": [
+        "23.212.0.111",
+        "23.212.0.114"
+      ]
+    },
+    "ats": {
+      "boards": [
+        {
+          "provider": "lever",
+          "token": "porter",
+          "count": 11
+        },
+        {
+          "provider": "greenhouse",
+          "token": "porter",
+          "count": 5
+        }
+      ],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"Porter\" engineering blog database architecture",
+        "\"Porter\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"Porter\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"Porter\" database scaling OR sharding OR outage OR postmortem",
+        "\"Porter\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 13,
+      "enriched": 3
+    },
+    "relevance_gate": {
+      "before": 16,
+      "after": 6
+    },
+    "raw_signals": 2,
+    "verified_signals": 2,
+    "rejected_signals": 1
+  }
+}

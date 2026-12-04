@@ -1,0 +1,179 @@
+{
+  "company": "Ninjacart",
+  "domain": "ninjacart.com",
+  "sector": "B2B AgriTech / Supply Chain",
+  "generated_at": "2026-12-04T10:47:31Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "AWS",
+    "cloud_basis": "named in fetched text (AWS) | fingerprint: AWS: 13.233.227.107 (ap-south-1) | Server: LiteSpeed",
+    "databases": [],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+      "quote": "Resolved IPs: 13.233.227.107. Match: AWS: 13.233.227.107 (ap-south-1) | Server: LiteSpeed.",
+      "evidence_id": "ev_da3f56390f",
+      "observed": false,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "cloud",
+        "AWS"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 68,
+    "intent": 2,
+    "confidence_label": "Low",
+    "confidence_score": 0.35,
+    "priority": "Nurture",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+          "type": "footprint",
+          "tier": "T3",
+          "recency": 0.6,
+          "contribution": 0.036
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.8,
+        "scale_stage": 0.85,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 0.3,
+        "cloud": "AWS"
+      },
+      "confidence": {
+        "best_tier": 0.4,
+        "distinct_sources": 1,
+        "corroboration": 0.0,
+        "verified_quote": true,
+        "inferred_only": true
+      },
+      "priority": "intent=2, confidence=Low, fit=68"
+    }
+  },
+  "hypotheses": [],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Ninjacart\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"Resolved IPs: 13.233.227.107. Match: AWS: 13.233.227.107 (ap-south-1) | Server: LiteSpeed.\" (ninjacart.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "A short discovery call + Well-Architected data-layer review to qualify the opportunity.",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Low-priority watch; re-scan for fresh signals before investing rep time.",
+    "timeframe": "re-scan in 60 days"
+  },
+  "summary": "Ninjacart (B2B AgriTech / Supply Chain) shows 1 verified signal(s) relevant to AWS database migration/modernization. Strongest: Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint). Cloud footprint: AWS. Priority Nurture (intent 2/100, fit 68/100, confidence Low). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://ninjacart.com",
+      "title": "Infrastructure fingerprint for ninjacart.com",
+      "snippet": "Resolved IPs: 13.233.227.107. Match: AWS: 13.233.227.107 (ap-south-1) | Server: LiteSpeed.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:47:31Z",
+      "id": "ev_da3f56390f"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://ninjacart.com/blog/category/technology/architecture/",
+      "title": "Architecture Archives - Ninjacart Blogs",
+      "snippet": "Codeless Microservice – Generic Microservice at Ninjacart\nThe Problem Statement In Ninjacart, the requirement for developing API for...\nIntroduction to Microservices Platform at Ninjacart\nThis blog is a one-stop knowledge point for Microservices architecture, in...\nNecessity of Real-time Replication due to Microservice Architecture\nWe believe a business is powerful when it is fueled by Data, and our Ninjacart...\nNinjacart’s journey of creating an Event Driven Architecture (EDA)\nIn this article, we will talk about our journey of creating Event Driven...\nDesigning Tech Infrastructure with OpenSource Technologies\nOpenSource Projects have been a backbone for millions of developers and...",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:47:31Z",
+      "id": "ev_4c932a2c2a"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://ninjacart.com/blog/category/technology/architecture/feed/",
+      "title": "Architecture Archives - Ninjacart Blogs",
+      "snippet": "Title: Architecture Archives - Ninjacart Blogs\n\nURL Source: https://ninjacart.com/blog/category/technology/architecture/feed/\n\nPublished Time: Tue, 09 Dec 2025 10:16:28 GMT\n\nMarkdown Content:\n### [Codeless Microservice – Generic Microservice at Ninjacart](https://ninjacart.com/blog/codeless-microservice-generic-microservice-at-ninjacart/)\n\n[https://ninjacart.com/blog/codeless-microservice-generic-microservice-at-ninjacart/](https://ninjacart.com/blog/codeless-microservice-generic-microservice-at-ninjacart/)  \nThu, 29 Dec 2022 10:15:07 +0000\n\n### [Introduction to Microservices Platform at Ninjacart](https://ninjacart.com/blog/introduction-to-microservices-platform-at-ninjacart/)\n\n[https://ninjacart.com/blog/introduction-to-microservices-platform-at-ninjacart/](https://ninjacart.com/blog/introduction-to-microservices-platform-at-ninjacart/)  \nFri, 04 Feb 2022 16:16:02 +0000\n\n### [Necessity of Real-time Replication due to Microservice Architecture](https://ninjacart.com/blog/necessity-of-real-time-replication-due-to-micro-service-architecture/)\n\n[https://ninjacart.com/blog/necessity-of-real-time-replication-due-to-micro-service-architecture/](https://ninjacart.com/blog/necessity-of-real-time-replication-due-to-micro-service-architecture/)  \nFri, 09 Apr 2021 09:48:21 +0000\n\n### [Ninjacart’s journey of creating an Event Driven Architecture (EDA)](https://ninjacart.com/blog/ninjacarts-journey-of-creating-an-event-driven-architecture-eda/)\n\n[https://ninjacart.com/blog/ninjacarts-journey-of-creating-an-event-driven-architecture-eda/](https://ninjacart.com/blog/ninjacarts-journey-of-creating-an-event-driven-architecture-eda/)  \nFri, 02 Apr 2021 12:13:39 +0000\n\n### [Designing Tech Infrastructure with OpenSource Technologies](https://ninjacart.com/blog/designing-tech-infrastructure-with-opensource-technologies/)\n\n[https://ninjacart.com/blog/designing-tech-infrastructure-with-opensource-technologies/](https://ninjacart.com/blog/designing-tech-infrastructure-with-opensource-technologies/)  \nMon, 01 Feb 2021 08:55:11 +0000\n",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:47:31Z",
+      "id": "ev_0c7a6c851c"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.ninjacart.com/blogs",
+      "title": "Ninjacart blog url",
+      "snippet": "Title: Page not found - Ninjacart\n\nURL Source: https://www.ninjacart.com/blogs\n\nFinal URL: https://ninjacart.com/blogs\n\nWarning: Target URL returned error 404: Not Found\n\nMarkdown Content:\n[Skip to main content](https://ninjacart.com/blogs#content)\n\n[Ninjacart](https://ninjacart.com/ \"Ninjacart\")\n\n[![Image 3: Ninjacart Logo](https://ninjacart.com/wp-content/uploads/2023/10/cropped-Group-207-1.png)](https://ninjacart.com/)\n\nMenu\n\n*   [About Us](https://ninjacart.com/about-us)\n*   [Products](https://ninjacart.com/blogs) \n    *   [Ninjacart](https://ninjacart.com/ninjacart/)\n    *   [Ninja Mandi](https://ninjacart.com/ninja-mandi/)\n    *   [Ninja Kisan](https://ninjacart.com/ninja-kisan/)\n    *   [Ninja Kirana](https://ninjacart.com/ninja-kirana/)\n    *   [Ninja Global](https://ninjacart.com/ninja-global/)\n\n*   [Ninja Ventures](https://ninjacart.com/blogs) \n    *   [Investments](https://ninjacart.com/investments)\n    *   [Ninja Tech Ventures](https://ninjacart.com/ninja-tech-ventures/)\n    *   [Ninja India Ventures](https://ninjacart.com/ninja-india-ventures/)\n\n*   [Careers](https://ninjacart.com/careers)\n*   [Media](https://ninjacart.com/media/)\n*   [Blog](https://ninjacart.com/blog)\n*   [Contact Us](https://ninjacart.com/contact-us/)\n\n[Linkedin](https://www.linkedin.com/company/ninja-cart/)[Instagram](https://www.instagram.com/ninjacart_official/)[Youtube](https://www.youtube.com/@ninjacart4713)[Facebook](https://www.facebook.com/ninjacart/)\n\n[![Image 4: Ninjacart Logo](https://ninjacart.com/wp-content/uploads/2023/10/cropped-Group-207-1.png)](https://ninjacart.com/)\n\nMenu\n\n*   [About Us](https://ninjacart.com/about-us)\n*   [Products](https://ninjacart.com/blogs) \n    *   [Ninjacart](https://ninjacart.com/ninjacart/)\n    *   [Ninja Mandi](https://ninjacart.com/ninja-mandi/)\n    *   [Ninja Kisan](https://ninjacart.com/ninja-kisan/)\n    *   [Ninja Kirana](https://ninjacart.com/ninja-kirana/)\n    *   [Ninja Global](https://ninjacart.com/ninja-global/)\n\n*   [Ninja Ventures](https://ninjacart.com/blogs) \n    *   [Investments](https://ninjacart.com/investments)\n    *   [Ninja Tech Ventures](https://ninjacart.com/ninja-tech-ventures/)\n    *   [Ninja India Ventures](https://ninjacart.com/ninja-india-ventures/)\n\n*   [Careers](https://ninjacart.com/careers)\n*   [Media](https://ninjacart.com/media/)\n*   [Blog](https://ninjacart.com/blog)\n*   [Contact Us](https://ninjacart.com/contact-us/)\n\n[Linkedin](https://www.linkedin.com/company/ninja-cart/)[Instagram](https://www.instagram.com/ninjacart_official/)[Youtube](https://www.youtube.com/@ninjacart4713)[Facebook](https://www.facebook.com/ninjacart/)\n\n[![Image 5: Group-207.png](https://ninjacart.com/wp-content/uploads/2023/10/Group-207.png)](https://ninjacart.com/)\n\n*   [About Us](https://ninjacart.com/about-us)\n*   [Products](https://ninjacart.com/blogs) \n    *   [Ninjacart](https://ninjacart.com/ninjacart/)\n    *   [Ninja Mandi](https://ninjacart.com/ninja-mandi/)\n    *   [Ninja Kisan](https://ninjacart.com/ninja-kisan/)\n    *   [Ninja Kirana](https://ninjacart.com/ninja-kirana/)\n    *   [Ninja Global](https://ninjacart.com/ninja-global/)\n\n*   [Ninja Ventures](https://ninjacart.com/blogs) \n    *   [Investments](https://ninjacart.com/investments)\n    *   [Ninja Tech Ventures](https://ninjacart.com/ninja-tech-ventures/)\n    *   [Ninja India Ventures](https://ninjacart.com/ninja-india-ventures/)\n\n*   [Careers](https://ninjacart.com/careers)\n*   [Media](https://ninjacart.com/media/)\n*   [Blog](https://ninjacart.com/blog)\n*   [Contact Us](https://ninjacart.com/contact-us/)\n\n[Facebook](https://www.facebook.com/ninjacart/)[Instagram](https://www.instagram.com/ninjacart_official/)[Linkedin](https://www.linkedin.com/company/ninja-cart/)\n\n[![Image 6: Group-207.png](https://ninjacart.com/wp-content/uploads/2023/10/Group-207.png)](https://ninjacart.com/)\n\n*   [About Us](https://ninjacart.com/about-us)\n*   [Products](https://ninjacart.com/blogs) \n    *   [Ninjacart](https://ninjacart.com/ninjacart/)\n    *   [Ninja Mandi](https://ninjacart.com/ninja-mandi/)\n    *   [Ninja Kisan](https://ninjacart.com/ninja-kisan/)\n    *   [Ninja Kirana](https://ninjacart.com/ninja-kirana/)\n    *   [Ninja Global](https://ninjacart.com/ninja-global/)\n\n*   [Ninja Ventures](https://ninjacart.com/blogs) \n    *   [Investments](https://ninjacart.com/investments)\n    *   [Ninja Tech Ventures](https://ninjacart.com/ninja-tech-ventures/)\n    *   [Ninja India Ventures](https://ninjacart.com/ninja-india-ventures/)\n\n*   [Careers](https://ninjacart.com/careers)\n*   [Media](https://ninjacart.com/media/)\n*   [Blog](https://ninjacart.com/blog)\n*   [Contact Us](https://ninjacart.com/contact-us/)\n\n[Facebook](https://www.facebook.com/ninjacart/)[Instagram](https://www.instagram.com/ninjacart_official/)[Linkedin](https://www.linkedin.com/company/ninja-cart/)\n\n# The page can’t be found.\n\nIt looks like nothing was found at this location.\n\n![Image 7: Ninjacart Logo](https://ninjacart.com/wp-content/uploads/2023/10/cropped-Gr",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:47:31Z",
+      "id": "ev_d48bb72422"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.ninjacart.com/careers",
+      "title": "Ninjacart careers url",
+      "snippet": "Join us in building \nbetter lives\nBe a part of the greatest agri-revolution. \nStart your journey with us today.\nFind your fit in a team that’s \ndriven by innovation\nIf you’re audacious, ambitious, and agile, then you’re in the right place. Join a clan of Ninjas who rise every day to make a difference.\nWe aspire to add value \nto the agri economy\nNinjacart is on a mission to help improve the lives of every agri citizen — farmers, traders, retailers, importers, and exporters.\nOur motto:\nCreate your life’s best work\nWe encourage our employees to chase pioneering ideas and path-breaking innovations that create an impact\nOur leadership principles\nThink scale\nTechnology first\nBuild great teams\nBe humble\nBe brutally honest\nHave a backbone\nTake decisions fearlessly\nSet a high benchmark\nWe’re invested in you\nThrive in an environment that \nnurtures your growth\nFind your clan\nI’m grateful to be part of a team where every task contributes towards bettering lives of individuals in the agri space. The sense of purpose here goes beyond the routine; it’s about making a real impact on others. I find joy in knowing that our collective effort creates a positive change.\nPavit Laul\nA better life to me is the joy of knowing that the work I am doing creates an impact on someone’s life, no matter how big or small.\nAbinaya Lakshmi",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:47:31Z",
+      "id": "ev_467fb53d75"
+    }
+  ],
+  "unknowns": [
+    "No specific database engines identified from public sources.",
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "ninjacart.com",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "AWS",
+      "ips": [
+        "13.233.227.107"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"Ninjacart\" engineering blog database architecture",
+        "\"Ninjacart\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"Ninjacart\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"Ninjacart\" database scaling OR sharding OR outage OR postmortem",
+        "\"Ninjacart\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 18,
+      "enriched": 6
+    },
+    "relevance_gate": {
+      "before": 21,
+      "after": 5
+    },
+    "raw_signals": 0,
+    "verified_signals": 1,
+    "rejected_signals": 0
+  }
+}

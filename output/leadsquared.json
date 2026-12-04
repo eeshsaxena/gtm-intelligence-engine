@@ -1,0 +1,319 @@
+{
+  "company": "LeadSquared",
+  "domain": "leadsquared.com",
+  "sector": "SaaS / CRM & Marketing Automation",
+  "generated_at": "2026-12-04T10:56:58Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "AWS",
+    "cloud_basis": "named in fetched text (AWS) | fingerprint: AWS: 18.164.217.2 (GLOBAL), 18.164.217.52 (GLOBAL), 18.164.217.7 (GLOBAL) | Cloudflare edge (cf-ray) -- CDN, not origin; Server: cloudflare",
+    "databases": [
+      {
+        "name": "PostgreSQL",
+        "managed": "UNKNOWN",
+        "evidence_id": "ev_f7298ec41c"
+      },
+      {
+        "name": "Amazon Aurora",
+        "managed": "UNKNOWN",
+        "evidence_id": "ev_f7298ec41c"
+      }
+    ],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions PostgreSQL",
+      "quote": "How LeadSquared accelerated chatbot deployments with generative AI using Amazon Bedrock and Amazon Aurora PostgreSQL",
+      "evidence_id": "ev_f7298ec41c",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "PostgreSQL",
+        "database"
+      ]
+    },
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions Amazon Aurora",
+      "quote": "How LeadSquared accelerated chatbot deployments with generative AI using Amazon Bedrock and Amazon Aurora PostgreSQL",
+      "evidence_id": "ev_f7298ec41c",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "Amazon Aurora",
+        "database"
+      ]
+    },
+    {
+      "type": "pain",
+      "claim": "Signal of data-layer change/pain ('scaling')",
+      "quote": "The API-based pricing model of Amazon Bedrock offered LeadSquared an affordable scaling solution without the burden of managing the infrastructure for hosting LLMs independently.",
+      "evidence_id": "ev_f7298ec41c",
+      "observed": true,
+      "strength": 0.6,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "scaling"
+      ]
+    },
+    {
+      "type": "negative",
+      "claim": "Already uses an AWS-managed database (Amazon Aurora) -- optimization/expansion, not a migration",
+      "quote": "AWS Database Blog\nHow LeadSquared accelerated chatbot deployments with generative AI using Amazon Bedrock and Amazon Aurora PostgreSQL\nLeadSquared is a new-age ",
+      "evidence_id": "ev_f7298ec41c",
+      "observed": true,
+      "strength": 0.7,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "already-aws",
+        "Amazon Aurora"
+      ]
+    },
+    {
+      "type": "footprint",
+      "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+      "quote": "Resolved IPs: 162.159.134.42, 18.164.217.2, 18.164.217.52, 18.164.217.7, 18.164.217.85, 23.212.0.103, 23.212.0.105. Match: AWS: 18.164.217.2 (GLOBAL), 18.164.217.52 (GLOBAL), 18.164.217.7 (GLOBAL) | C",
+      "evidence_id": "ev_ba9473cca0",
+      "observed": false,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "cloud",
+        "AWS"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 65,
+    "intent": 8,
+    "confidence_label": "High",
+    "confidence_score": 1.0,
+    "priority": "Nurture",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Signal of data-layer change/pain ('scaling')",
+          "type": "pain",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.36
+        },
+        {
+          "claim": "Uses/mentions PostgreSQL",
+          "type": "footprint",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.15
+        },
+        {
+          "claim": "Uses/mentions Amazon Aurora",
+          "type": "footprint",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.15
+        },
+        {
+          "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+          "type": "footprint",
+          "tier": "T3",
+          "recency": 0.6,
+          "contribution": 0.036
+        },
+        {
+          "claim": "Already uses an AWS-managed database (Amazon Aurora) -- optimization/expansion, not a migration",
+          "type": "negative",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": -0.504
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.85,
+        "scale_stage": 0.7,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 0.3,
+        "cloud": "AWS"
+      },
+      "confidence": {
+        "best_tier": 1.0,
+        "distinct_sources": 2,
+        "corroboration": 0.15,
+        "verified_quote": true,
+        "inferred_only": false
+      },
+      "priority": "intent=8, confidence=High, fit=65"
+    }
+  },
+  "hypotheses": [
+    {
+      "from_state": "Self-managed MySQL/PostgreSQL (EC2/VMs/other cloud)",
+      "to_state": "Amazon Aurora / RDS",
+      "rationale": "Open-source relational engines in use; Aurora/RDS removes operational burden and scales reads."
+    }
+  ],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"LeadSquared\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    },
+    {
+      "role": "Head of Data Platform / Infrastructure / SRE Lead",
+      "why": "Feels the operational pain (scaling, reliability) and scopes the technical solution.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"LeadSquared\") (\"Data Platform\" OR \"Head of Infrastructure\" OR \"SRE\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"AWS Database Blog\nHow LeadSquared accelerated chatbot deployments with generative AI using Amazon Bedrock and Amazon Aurora PostgreSQL\nLeadSquared is a new-age\" (aws.amazon.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "A scoped Aurora/RDS (or DocumentDB/OpenSearch) proof-of-concept + Well-Architected data-layer review.",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Low-priority watch; re-scan for fresh signals before investing rep time.",
+    "timeframe": "re-scan in 60 days"
+  },
+  "summary": "LeadSquared (SaaS / CRM & Marketing Automation) shows 5 verified signal(s) relevant to AWS database migration/modernization. Strongest: Already uses an AWS-managed database (Amazon Aurora) -- optimization/expansion, not a migration. Cloud footprint: AWS. Priority Nurture (intent 8/100, fit 65/100, confidence High). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://leadsquared.com",
+      "title": "Infrastructure fingerprint for leadsquared.com",
+      "snippet": "Resolved IPs: 162.159.134.42, 18.164.217.2, 18.164.217.52, 18.164.217.7, 18.164.217.85, 23.212.0.103, 23.212.0.105. Match: AWS: 18.164.217.2 (GLOBAL), 18.164.217.52 (GLOBAL), 18.164.217.7 (GLOBAL) | Cloudflare edge (cf-ray) -- CDN, not origin; Server: cloudflare.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_ba9473cca0"
+    },
+    {
+      "source_type": "case_study",
+      "tier": "T1",
+      "url": "https://aws.amazon.com/blogs/database/how-leadsquared-accelerated-chatbot-deployments-with-generative-ai-using-amazon-bedrock-and-amazon-aurora-postgresql/",
+      "title": "How LeadSquared accelerated chatbot deployments with ...",
+      "snippet": "AWS Database Blog\nHow LeadSquared accelerated chatbot deployments with generative AI using Amazon Bedrock and Amazon Aurora PostgreSQL\nLeadSquared is a new-age software as a service (SaaS) customer relationship management (CRM) platform that provides end-to-end sales, marketing, and onboarding solutions. Tailored for sectors like BFSI (banking, financial services, and insurance), healthcare, education, real estate, and more, LeadSquared provides a personalized approach for businesses of every scale. LeadSquared Service CRM goes beyond basic ticketing, offering centralized support through their Converse omnichannel communications platform, personalized interactions, artificial intelligence (AI)-driven ticket routing, and data-driven insights.\nWithin Service CRM, the Converse multi-channel messaging platform facilitates real-time conversations with leads and customers across WhatsApp, SMS, and chatbots. Users of the Converse platform expressed a need for expedited onboarding of chatbot functionality and more relevant responses based on their business data. Accelerating this onboarding process presented several challenges, including the time-consuming tasks of training the bot to respond to frequently asked questions and their variations, comprehending the customer domain, identifying high-volume yet low-value queries, and managing dialogue effectively. Lack of proper training data could lead to chatbots misinterpreting user intent and struggling to address unexpected questions. Additionally, dialogue management posed another challenge, requiring careful consideration of user context in responses.\nLeadSquared decided on an approach of using a large language model (LLM) augmented with customer-specific data to improve the quality of the chatbot responses and streamline the onboarding process. LeadSquared built their solution using a combination of an Amazon Aurora PostgreSQL-Compatible Edition database, the pgvector extension of PostgreSQL, the supported LLMs in Amazon Bedrock, and Retrieval Augmented Generation (RAG). LeadSquared already uses Amazon Aurora to store a variety of essential data for its operations. As a result, it was logical to use Aurora for storing vector embeddings and perform hybrid searches as required. Amazon Bedrock offers foundation models (FMs) from Amazon and leading AI startups through an API, allowing LeadSquared to experiment with and choose the best models to suit their needs. The API-based pricing model of Amazon Bedrock offered LeadSquared an affordable scaling solution without the burden of managing the infrastructure for hosting LLMs independently.\nThe solution retrieves data from outside the language model such as videos, help documents, case history, existing FAQs, and their knowledge base. It enhances prompts that improve the LLM user responses by incorporating the pertinent retrieved data in context. As a result, LeadSquared is now able to offer easier chatbot setup, provide a more personalized experience based on end customer-specific data, better understand user intent, improve dialogue management, and automate repetitive tasks.\nPrashant Singh, COO and Cofounder at LeadSquared, says,“The integration of RAG capabilities using Amazon Aurora PostgreSQL with the pgvector extension and LLMs available in Amazon Bedrock has empowered our chatbots to deliver natural language responses to out-of-domain inquiries, enhanced dialogue management, and reduced our manual efforts. Consequently, we have observed a 20% improvement in customer onboarding times”.\nThis post showcases how to build a chatbot similar to LeadSquare’s chatbot. We demonstrate how to use domain-specific knowledge from multiple document formats, including PDFs, videos, text files, and presentations, to produce more effective textual prompts for the underlying generative AI models. Additionally, we show how to code such a chatbot using the pgvector extension and LLMs available in Amazon Bedrock. The built-in PostgreSQL pgvector extension in Aurora facilitates the storage of vector embeddings, empowering the system with semantic search capabilities. Simultaneously, the Amazon Bedrock APIs play a dual role: generating vector embeddings, and furnishing pertinent responses for user queries with domain-specific knowledge.\nSolution overview\nSuppose that your company deploys a Q&A bot on your website. When a customer reaches out with a specific query or issue, the bot retrieves relevant information from your customer database, product manuals, FAQs, and previous support interactions. Your chatbot application uses this data to build a detailed prompt that includes the relevant context. Then, an LLM can use this prompt to generate a coherent and contextually appropriate response that incorporates your business data. This two-step mechanism for producing better results rather than feeding the user’s prompt directly to the LLM is known as Retrieval Augmented Generation (RAG).\nThe well-known LLMs are trained on general bodies of ",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_f7298ec41c"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://www.leadsquared.com/archives/",
+      "title": "Explore Our Archives – Past Articles & Updates - LeadSquared",
+      "snippet": "Discover a collection of previous posts, news, and insights from LeadSquared. Easily access historical content and updates anytime.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_27d5a88fae"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://help.leadsquared.com/database-usage-of-your-leadsquared-account/",
+      "title": "Database Usage of Your LeadSquared Account - Help & Support",
+      "snippet": "Nov 2, 2026 · 1. Feature Overview This article helps you understand your account’s database usage and how storage is distributed across different entities. Through LeadSquared’s Database Size report on Analytics, you can monitor database usage to improve system performance and reduce storage costs.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_8dc8e8cb41"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://apidocs.leadsquared.com/mavis-database/",
+      "title": "Mavis Database - Api Docs - Leadsquared",
+      "snippet": "Mavis Database (Mavis DB) enables you to create databases right inside your LeadSquared account. Providing an easy-to-use UI, Mavis lets you define table structures, store and manage data including text, numbers, dates, JSON, coordinates, and more.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_176b96cbb3"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://www.leadsquared.com/aws-partnership-page/",
+      "title": "LeadSquared-AWS Partnership",
+      "snippet": "LeadSquared – AWS Partnership LeadSquared is an advanced AWS partner. This partnership with AWS further enhances the company’s cloud and developmental capabilities to help businesses sell more, faster.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_370dfabb40"
+    },
+    {
+      "source_type": "case_study",
+      "tier": "T2",
+      "url": "https://aws.amazon.com/marketplace/pp/prodview-6yhsrr4nzve5g",
+      "title": "Leadsquared Sales Execution CRM | AWS Marketplace",
+      "snippet": "Overview\nProduct video\nIn most businesses, the prospect to customer journey is never straightforward. In fact, there is no single path to closure. There are multiple sales journeys, involving different channels, processes, teams, and touchpoints. LeadSquared connects them all, processes, distributed teams, and touchpoints to give you one complete end to end sales execution platform for all your teams (digital, call center agents, feet on street teams and operations. LeadSquared cuts down all the noise that your teams constantly wade through and allows them just to focus on just their next task, enhancing their efficiency and helping them sell more. Explore LeadSquared Sales CRM Software for:\n- Higher sales productivity from all your teams\n- Flexibility, ease of adoption, and great support\n- Pre-screening automation to ensure quality of leads\n- Cut lead leakage to zero\n- Intelligent automation to increase speed to lead\nHighlights\n- Zero lead leakage. Capture leads from all your channels automatically, manage them intelligently, transfer them to the right teams (and people). Ensure zero lead leakage and zero missed opportunities.\n- Quick turnaround. Automate lead qualification, prioritization, and distribution to relevant people & teams based on advanced lead & agent attributes. Timely contact means higher conversions.\n- Regimented sales. Remove all distractions from your sales teams day & guide them of the next best step. Spot sales opportunities, and notify the right agent to take action automatically.\nDetails\nFeatures and programs\nBuyer guide\nFinancing for AWS Marketplace purchases\nPricing\nDimensions summary\nTop-of-mind questions for buyers\nVendor refund policy\nHow can we make this page better?\nLegal\nVendor terms and conditions\nContent disclaimer\nDelivery details\nSoftware as a Service (SaaS)\nSaaS delivers cloud-based software applications directly to customers over the internet. You can access these applications through a subscription model. You will pay recurring monthly usage fees through your AWS bill, while AWS handles deployment and infrastructure management, ensuring scalability, reliability, and seamless integration with other AWS services.\nResources\nVendor resources\nSupport\nAWS infrastructure support\nAWS Support is a one-on-one, fast-response support channel that is staffed 24x7x365 with experienced and technical support engineers. The service helps customers of all sizes and technical abilities to successfully utilize the products and features provided by Amazon Web Services.\nFedRAMP\nGDPR\nHIPAA\nISO/IEC 27001\nPCI DSS\nSOC 2 Type 2\nStandard contract\nCustomer reviews\nExtremely Disappointing Experience with LeadSquared CRM\nClean Dashboard Smoot easy to use CRM with smooth integration and great support Database Integration\nTransforming our Admissions Process with Stronger Visibility and Automation\nFiltering lead data has improved follow-up workflows and supports efficient daily outreach\nWhat is our primary use case?\nI have used LeadSquared for almost five years. It was primarily a CRM tool that we used for managing all lead data, call logs, and emails that would get logged into it. When new leads were generated, they would be routed to us through LeadSquared as well.\nLeadSquared functioned as a basic CRM for our needs. For example, if I received 10 leads or 10 prospects who downloaded our application, I would call them with all the numbers and details available in the system. In cases where calls were not connected, I would send them an email through LeadSquared. I would continue following up, booking demos, catering to their needs, and logging all the details in LeadSquared.\nWhat is most valuable?\nThe filters that came with LeadSquared were the best features. We were typically able to filter down a couple of leads, which was finding a needle in a haystack. The filter feature was invaluable for segmenting leads.\nLeadSquared is an easy tool to adopt and get going with, as it is plug and play. My organization has stuck with it for more than five years and has not changed to any other CRM. From day one, I used LeadSquared. It was not a case of using another tool before and switching back to LeadSquared. I started my journey with LeadSquared only, so it was the first CRM tool I had my hands on.\nIt has an easy user interface and is a simple tool, not complicated unlike other tools such as Salesforce. All the activities are logged, you can select the filters, and the homepage is sufficient where you get all the details about the lead. It is a pretty easy tool to understand and to have.\nWhat needs improvement?\nEverything is good and perfect with LeadSquared.\nFor how long have I used the solution?\nI have been using LeadSquared for seven to eight years.\nWhat do I think about the stability of the solution?\nThere have been a couple of times when LeadSquared was down, but it was not something that hampered the business from a point of view.\nWhat do I think about the scalability of the solution?\nLeadSquared's scalab",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_fdd3b87f56"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.leadsquared.com/blog",
+      "title": "LeadSquared blog url",
+      "snippet": "Title: Sales & Marketing eBooks & Blogs | LeadSquared Page\n\nURL Source: https://www.leadsquared.com/blog\n\nFinal URL: https://www.leadsquared.com/learn/\n\nMarkdown Content:\n[![Image 1: LeadSquared](https://www.leadsquared.com/wp-content/uploads/2023/12/340-x-156-300x138-1.png)](https://www.leadsquared.com/ \"340-x-156-300×138\")\n\n![Image 2: menu-toggle-of](https://www.leadsquared.com/wp-content/uploads/2025/08/menu-toggle-of.svg)\n\n*   Menu \n*   [Products](https://www.leadsquared.com/learn/#)\n    *   Products \n    *   [Sales](https://www.leadsquared.com/sales/)\n    *   [Field Sales](https://www.leadsquared.com/mobile-crm/)\n    *   [Marketing](https://www.leadsquared.com/marketing/)\n    *   [Service](https://www.leadsquared.com/customer-service-management-system/)\n    *   Separator line \n    *   [Distribution Engine](https://www.leadsquared.com/distribution-engine/)\n    *   [Invorto](https://www.leadsquared.com/invorto/)\n    *   [notespark](https://www.leadsquared.com/notespark/)\n    *   [Finflo](https://www.leadsquared.com/lending/finflo/)\n    *   [Flostack](https://www.flostack.io/)\n\n*   [Industries](https://www.leadsquared.com/learn/#)\n    *   Industries \n    *   [Financial Services](https://www.leadsquared.com/finance-crm/)\n    *   [Manufacturing](https://www.leadsquared.com/manufacturing-crm-software/)\n    *   [Automotive](https://www.leadsquared.com/automotive-crm-software/)\n    *   [Healthcare](https://www.leadsquared.com/healthcare/)\n    *   [Education](https://www.leadsquared.com/education/)\n    *   [Digital Native Businesses](https://www.leadsquared.com/marketplace-crm/)\n    *   [Others](https://www.leadsquared.com/learn/#)\n        *   Others \n        *   [Real Estate](https://www.leadsquared.com/real-estate-crm/)\n        *   [Travel and Hospitality](https://www.leadsquared.com/travel-crm/)\n        *   [Agriculture](https://www.leadsquared.com/agriculture-crm/)\n\n*   [Company](https://www.leadsquared.com/learn/#)\n    *   Company \n    *   [Our Story](https://www.leadsquared.com/our-story/)\n    *   [Partners](https://www.leadsquared.com/partners/)\n    *   [News](https://www.leadsquared.com/news/)\n    *   [Careers](https://www.leadsquared.com/careers/)\n    *   [Contact Us](https://www.leadsquared.com/contact/)\n\n*   [Resources](https://www.leadsquared.com/learn/#)\n    *   Resources \n    *   [Case Studies](https://www.leadsquared.com/case-studies/)\n    *   [Content Library](https://www.leadsquared.com/learn/#)\n        *   Library \n        *   [Articles](https://www.leadsquared.com/learn/)\n        *   [Webinars](https://www.leadsquared.com/webinars/)\n        *   [E-books](https://www.leadsquared.com/ebooks/)\n        *   [Podcast](https://www.leadsquared.com/podcast/)\n\n    *   [Knowledge Base](https://help.leadsquared.com/)\n    *   [API Docs](https://apidocs.leadsquared.com/)\n\n*   [Login](https://identity.leadsquared.com/) [Book a Demo](https://www.leadsquared.com/book-demo/) [+1-732-385-3546](tel:+17323853546)[080-47359453](tel:+17323853546)  \n\n[+1-732-385-3546](tel:+17323853546)[Login](https://identity.leadsquared.com/)\n\n[+1-732-385-3546](tel:+17323853546)\n\n[![Image 3: Search black](https://www.leadsquared.com/wp-content/themes/enfold-child/img/search.svg)![Image 4: Search white](https://www.leadsquared.com/wp-content/themes/enfold-child/img/search-white.svg)](https://www.leadsquared.com/?s=)\n\n![Image 5: Globe black](https://www.leadsquared.com/wp-content/themes/enfold-child/img/globe-black-for-wpml.svg)![Image 6: Globe white](https://www.leadsquared.com/wp-content/themes/enfold-child/img/globe-white.svg)\n\n*   [![Image 7: Global flag](https://www.leadsquared.com/wp-content/uploads/flags/globe-language.svg)Global](https://www.leadsquared.com/learn/ \"Switch to Global\")\n*   [![Image 8: United States flag](https://www.leadsquared.com/wp-content/uploads/flags/united-states-language.svg)United States](https://www.leadsquared.com/us/learn/ \"Switch to United States\")\n\n[Login](https://identity.leadsquared.com/)\n\n[Book a demo](https://www.leadsquared.com/us/book-demo/)\n\n# Get Set. Grow.\n\nResources to grow your sales and marketing\n\n*   [Industry](https://www.leadsquared.com/learn/)\n*   [Use Case](https://www.leadsquared.com/learn/)\n\n[Agriculture](https://www.leadsquared.com/industries/agriculture/)[Automotive](https://www.leadsquared.com/industries/automotive/)[B2B](https://www.leadsquared.com/industries/b2b/)[Banking](https://www.leadsquared.com/industries/banking/)[EdTech](https://www.leadsquared.com/industries/edtech/)[Education](https://www.leadsquared.com/industries/education/)[Finance](https://www.leadsquared.com/industries/finance/)[Healthcare](https://www.leadsquared.com/industries/healthcare/)[Insurance](https://www.leadsquared.com/industries/insurance/)[Lending](https://www.leadsquared.com/industries/lending/)[Logistics](https://www.leadsquared.com/industries/logistics/)[Manufacturing](https://www.leadsquared.com/industries/manufacturing/)[Marketplace](https://www.leadsquared.com/industries/marketplace/)[Real ",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:56:58Z",
+      "id": "ev_a49d1648fc"
+    }
+  ],
+  "unknowns": [
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "leadsquared.com",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "AWS",
+      "ips": [
+        "162.159.134.42",
+        "18.164.217.2",
+        "18.164.217.52",
+        "18.164.217.7",
+        "18.164.217.85",
+        "23.212.0.103"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"LeadSquared\" engineering blog database architecture",
+        "\"LeadSquared\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"LeadSquared\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"LeadSquared\" database scaling OR sharding OR outage OR postmortem",
+        "\"LeadSquared\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 17,
+      "enriched": 4
+    },
+    "relevance_gate": {
+      "before": 19,
+      "after": 8
+    },
+    "raw_signals": 3,
+    "verified_signals": 5,
+    "rejected_signals": 0
+  }
+}

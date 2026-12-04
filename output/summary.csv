@@ -1,0 +1,11 @@
+company,sector,priority,intent,fit,confidence,cloud,verified_signals,rejected_signals,top_signal,next_action
+Rapido,Mobility / Ride-hailing,Hot,42,79,High,GCP,6,0,Signal of data-layer change/pain ('bottleneck'),"Personalized, evidence-led outreach to the CTO/Platform lead THIS WEEK."
+Cashfree Payments,FinTech / Payments (Payment Aggregator),Nurture,16,68,High,AWS,2,2,Signal of data-layer change/pain ('monolith'),Low-priority watch; re-scan for fresh signals before investing rep time.
+LeadSquared,SaaS / CRM & Marketing Automation,Nurture,8,65,High,AWS,5,0,"Already uses an AWS-managed database (Amazon Aurora) -- optimization/expansion, not a migration",Low-priority watch; re-scan for fresh signals before investing rep time.
+Shiprocket,Logistics SaaS / eCommerce Enablement,Nurture,8,67,High,AWS,2,0,Uses/mentions MySQL,Low-priority watch; re-scan for fresh signals before investing rep time.
+KreditBee,FinTech / Digital Lending (NBFC),Nurture,7,73,High,UNKNOWN,1,0,Uses/mentions PostgreSQL,Low-priority watch; re-scan for fresh signals before investing rep time.
+Khatabook,FinTech / SMB Bookkeeping,Nurture,2,60,Low,AWS,1,0,Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint),Low-priority watch; re-scan for fresh signals before investing rep time.
+Ninjacart,B2B AgriTech / Supply Chain,Nurture,2,68,Low,AWS,1,0,Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint),Low-priority watch; re-scan for fresh signals before investing rep time.
+NoBroker,PropTech / Real Estate Marketplace,Nurture,2,75,Low,GCP,1,0,Hosting infrastructure appears to be GCP (inferred from DNS/IP-range fingerprint),Low-priority watch; re-scan for fresh signals before investing rep time.
+Practo,HealthTech / Digital Health,Nurture,2,63,Low,AWS,1,0,Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint),Low-priority watch; re-scan for fresh signals before investing rep time.
+Porter,Intra-city Logistics / Mobility,No-signal,0,77,High,Multi-cloud,2,1,"Already uses an AWS-managed database (Amazon RDS) -- optimization/expansion, not a migration",No outreach warranted on data-migration grounds; re-scan periodically.

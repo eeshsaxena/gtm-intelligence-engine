@@ -1,0 +1,139 @@
+# Seed registry for the initial 10 companies.
+#
+# Everything here is PUBLIC, best-effort metadata used only to BOOTSTRAP collection
+# (where to look). It is never emitted as a finding on its own.
+#   - ats_probe tokens are *candidates*. The collector probes each and keeps only the
+#     ones that return real jobs (a 404 is silently skipped), so we never assert a
+#     company uses Greenhouse/Lever/Ashby unless the live API confirms it.
+#   - fit_hints are COARSE commercial-relevance priors (0..1). They feed the Fit score
+#     only, are treated as inferred (not observed), and are stated as estimates.
+#
+# Adding a new company = add a block here (or just pass a name on the CLI; the resolver
+# will attempt domain + ATS discovery automatically).
+
+companies:
+  - name: Ninjacart
+    domain: ninjacart.com
+    sector: B2B AgriTech / Supply Chain
+    hq: Bengaluru, India
+    aliases: ["63 Ideas Infolabs"]
+    blog_url: https://www.ninjacart.com/blogs
+    careers_url: https://www.ninjacart.com/careers
+    fit_hints: {data_intensity: 0.80, scale_stage: 0.85, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: ninjacart}
+      - {provider: greenhouse, token: ninjacart}
+
+  - name: KreditBee
+    domain: kreditbee.in
+    sector: FinTech / Digital Lending (NBFC)
+    hq: Bengaluru, India
+    aliases: ["KrazyBee", "KrazyBee Services"]
+    blog_url: https://www.kreditbee.in/blog
+    careers_url: https://www.kreditbee.in/careers
+    regulatory: ["RBI NBFC", "RBI Digital Lending Guidelines", "data localization"]
+    fit_hints: {data_intensity: 0.90, scale_stage: 0.80, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: kreditbee}
+      - {provider: greenhouse, token: kreditbee}
+
+  - name: Porter
+    domain: theporter.in
+    sector: Intra-city Logistics / Mobility
+    hq: Bengaluru, India
+    aliases: ["Porter.in", "Resfeber Labs"]
+    blog_url: https://theporter.in/blog
+    careers_url: https://theporter.in/careers
+    fit_hints: {data_intensity: 0.80, scale_stage: 0.80, aws_affinity: 0.5}
+    # Entity disambiguation: unrelated projects/companies that share the name "Porter".
+    exclude_hosts: ["porter.sh", "getporter.org", "porter.works", "porter.run", "portermetrics.com"]
+    ats_probe:
+      - {provider: lever, token: porter}
+      - {provider: greenhouse, token: porter}
+
+  - name: Rapido
+    domain: rapido.bike
+    sector: Mobility / Ride-hailing
+    hq: Bengaluru, India
+    aliases: ["Roppen Transportation Services"]
+    blog_url: https://blog.rapido.bike
+    careers_url: https://rapido.bike/careers
+    fit_hints: {data_intensity: 0.85, scale_stage: 0.80, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: rapido}
+      - {provider: greenhouse, token: rapido}
+
+  - name: NoBroker
+    domain: nobroker.in
+    sector: PropTech / Real Estate Marketplace
+    hq: Bengaluru, India
+    aliases: ["NoBroker Technologies"]
+    blog_url: https://www.nobroker.in/blog
+    careers_url: https://www.nobroker.in/careers
+    fit_hints: {data_intensity: 0.75, scale_stage: 0.80, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: nobroker}
+      - {provider: greenhouse, token: nobroker}
+
+  - name: Cashfree Payments
+    domain: cashfree.com
+    sector: FinTech / Payments (Payment Aggregator)
+    hq: Bengaluru, India
+    aliases: ["Cashfree", "Cashfree Payments India"]
+    blog_url: https://www.cashfree.com/blog
+    careers_url: https://www.cashfree.com/careers
+    regulatory: ["RBI Payment Aggregator licence", "PCI-DSS", "data localization"]
+    fit_hints: {data_intensity: 0.90, scale_stage: 0.75, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: cashfree}
+      - {provider: greenhouse, token: cashfree}
+
+  - name: LeadSquared
+    domain: leadsquared.com
+    sector: SaaS / CRM & Marketing Automation
+    hq: Bengaluru, India
+    aliases: ["MarketXpander Services"]
+    blog_url: https://www.leadsquared.com/blog
+    careers_url: https://www.leadsquared.com/careers
+    fit_hints: {data_intensity: 0.85, scale_stage: 0.70, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: leadsquared}
+      - {provider: greenhouse, token: leadsquared}
+
+  - name: Khatabook
+    domain: khatabook.com
+    sector: FinTech / SMB Bookkeeping
+    hq: Bengaluru, India
+    aliases: ["Kyte Technologies"]
+    blog_url: https://khatabook.com/blog
+    careers_url: https://khatabook.com/careers
+    regulatory: ["data localization"]
+    fit_hints: {data_intensity: 0.80, scale_stage: 0.60, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: khatabook}
+      - {provider: greenhouse, token: khatabook}
+
+  - name: Practo
+    domain: practo.com
+    sector: HealthTech / Digital Health
+    hq: Bengaluru, India
+    aliases: ["Practo Technologies"]
+    blog_url: https://www.practo.com/company/blog
+    careers_url: https://www.practo.com/company/careers
+    regulatory: ["health data privacy", "DPDP Act"]
+    fit_hints: {data_intensity: 0.75, scale_stage: 0.75, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: practo}
+      - {provider: greenhouse, token: practo}
+
+  - name: Shiprocket
+    domain: shiprocket.in
+    sector: Logistics SaaS / eCommerce Enablement
+    hq: Gurugram, India
+    aliases: ["Shiprocket Private Limited", "Bigfoot Retail Solutions"]
+    blog_url: https://www.shiprocket.in/blog
+    careers_url: https://www.shiprocket.in/careers
+    fit_hints: {data_intensity: 0.85, scale_stage: 0.75, aws_affinity: 0.5}
+    ats_probe:
+      - {provider: lever, token: shiprocket}
+      - {provider: greenhouse, token: shiprocket}

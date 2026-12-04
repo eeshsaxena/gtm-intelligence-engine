@@ -1,0 +1,309 @@
+{
+  "company": "Rapido",
+  "domain": "rapido.bike",
+  "sector": "Mobility / Ride-hailing",
+  "generated_at": "2026-12-04T10:53:00Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "GCP",
+    "cloud_basis": "named in fetched text (GCP) | fingerprint: GCP: 34.100.227.7 (asia-south1)",
+    "databases": [
+      {
+        "name": "Apache Kafka",
+        "managed": "UNKNOWN",
+        "evidence_id": "ev_ae99d0747f"
+      },
+      {
+        "name": "PostgreSQL",
+        "managed": "UNKNOWN",
+        "evidence_id": "ev_ca9a326986"
+      }
+    ],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions Apache Kafka",
+      "quote": "We get millions of events every day through our event bus (Kafka) which is persisted in our warehouse with “at least once” guarantee (our bronze/raw layer).",
+      "evidence_id": "ev_edc8c8e9fd",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "Apache Kafka",
+        "database"
+      ]
+    },
+    {
+      "type": "pain",
+      "claim": "Signal of data-layer change/pain ('bottleneck')",
+      "quote": "Soon we realised this single Trino cluster is becoming a bottleneck for two main reasons:",
+      "evidence_id": "ev_edc8c8e9fd",
+      "observed": true,
+      "strength": 0.6,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "bottleneck"
+      ]
+    },
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions Apache Kafka",
+      "quote": "Extend compatibility to handle various data sources (HDFS, CSV’s) beyond event streams, such as Kafka.",
+      "evidence_id": "ev_ae99d0747f",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "Apache Kafka",
+        "database"
+      ]
+    },
+    {
+      "type": "pain",
+      "claim": "Signal of data-layer change/pain ('downtime')",
+      "quote": "Sphinx allows users to evolve schemas over time without downtime, ensuring data integrity and quality.",
+      "evidence_id": "ev_ae99d0747f",
+      "observed": true,
+      "strength": 0.6,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "downtime"
+      ]
+    },
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions PostgreSQL",
+      "quote": "Mar 7, 2026 · Database Stack Overview The Rapido Sur system uses PostgreSQL 15 (Alpine) as its relational database, orchestrated through Docker Compose with TypeORM as the Object-Relational Mapping (ORM) layer.",
+      "evidence_id": "ev_ca9a326986",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "PostgreSQL",
+        "database"
+      ]
+    },
+    {
+      "type": "footprint",
+      "claim": "Hosting infrastructure appears to be GCP (inferred from DNS/IP-range fingerprint)",
+      "quote": "Resolved IPs: 34.100.227.7. Match: GCP: 34.100.227.7 (asia-south1).",
+      "evidence_id": "ev_98fd039241",
+      "observed": false,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "cloud",
+        "GCP"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 79,
+    "intent": 42,
+    "confidence_label": "High",
+    "confidence_score": 1.0,
+    "priority": "Hot",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Signal of data-layer change/pain ('bottleneck')",
+          "type": "pain",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.36
+        },
+        {
+          "claim": "Signal of data-layer change/pain ('downtime')",
+          "type": "pain",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.36
+        },
+        {
+          "claim": "Uses/mentions Apache Kafka",
+          "type": "footprint",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.15
+        },
+        {
+          "claim": "Uses/mentions Apache Kafka",
+          "type": "footprint",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.15
+        },
+        {
+          "claim": "Uses/mentions PostgreSQL",
+          "type": "footprint",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.15
+        },
+        {
+          "claim": "Hosting infrastructure appears to be GCP (inferred from DNS/IP-range fingerprint)",
+          "type": "footprint",
+          "tier": "T3",
+          "recency": 0.6,
+          "contribution": 0.036
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.85,
+        "scale_stage": 0.8,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 1.0,
+        "cloud": "GCP"
+      },
+      "confidence": {
+        "best_tier": 1.0,
+        "distinct_sources": 4,
+        "corroboration": 0.3,
+        "verified_quote": true,
+        "inferred_only": false
+      },
+      "priority": "intent=42, confidence=High, fit=79 -> bumped (high commercial fit)"
+    }
+  },
+  "hypotheses": [
+    {
+      "from_state": "Self-managed MySQL/PostgreSQL (EC2/VMs/other cloud)",
+      "to_state": "Amazon Aurora / RDS",
+      "rationale": "Open-source relational engines in use; Aurora/RDS removes operational burden and scales reads."
+    },
+    {
+      "from_state": "Google Cloud SQL / BigQuery",
+      "to_state": "Amazon Aurora / Redshift",
+      "rationale": "Footprint points to GCP data services; a cross-cloud move to AWS is the core opportunity."
+    }
+  ],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Rapido\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    },
+    {
+      "role": "Head of Data Platform / Infrastructure / SRE Lead",
+      "why": "Feels the operational pain (scaling, reliability) and scopes the technical solution.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Rapido\") (\"Data Platform\" OR \"Head of Infrastructure\" OR \"SRE\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"Soon we realised this single Trino cluster is becoming a bottleneck for two main reasons:\" (medium.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "AWS database migration assessment, positioned with the Migration Acceleration Program (MAP) as a funding angle (confirm eligibility with AWS).",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Personalized, evidence-led outreach to the CTO/Platform lead THIS WEEK.",
+    "timeframe": "within 1 week"
+  },
+  "summary": "Rapido (Mobility / Ride-hailing) shows 6 verified signal(s) relevant to AWS database migration/modernization. Strongest: Signal of data-layer change/pain ('bottleneck'). Cloud footprint: GCP. Priority Hot (intent 42/100, fit 79/100, confidence High). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://rapido.bike",
+      "title": "Infrastructure fingerprint for rapido.bike",
+      "snippet": "Resolved IPs: 34.100.227.7. Match: GCP: 34.100.227.7 (asia-south1).",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:53:00Z",
+      "id": "ev_98fd039241"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://docs.powerworker.com/docs/rapido-architecture",
+      "title": "Rapido architecture - docs.powerworker.com",
+      "snippet": "Rapido uses a medallion architecture to organise data as it moves from a source system to business-ready information. The architecture consists of four layers: Landing → Bronze → Silver → Gold Each layer has a specific purpose and represents a stage in the data processing journey.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:53:00Z",
+      "id": "ev_3f88b37350"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://medium.com/rapido-labs/data-platform-rapido-part-i-cheap-efficient-and-scalable-analytics-52662111b2d2",
+      "title": "Data Platform @ Rapido (Part -I) — efficient, scalable and ...",
+      "snippet": "Data Platform @ Rapido (Part -I) — efficient, scalable and cost friendly analytics\nData Platform @ Rapido (Part — I) — Cheap, efficient and scalable analytics.\nBefore I start, I would like to give you a brief idea of what Rapido as an org does.\n“Rapido is an Indian ride-hailing service, which primarily operates as a bike taxi aggregator. It has now ventured into auto rickshaws and cabs too.”\nWe currently do ~1.5 million rides per day with a presence at over 100+ cities PAN India. Apart from bike we also offer auto & cab services now on the platform, so our scale is increasing exponentially.\nOur major growth happened post COVID where we scaled exponentially. This meant our tech and platform also had to scale with it.\nIn this series of articles, we will go through how the Data Platform team in Rapido stood up to this enormous challenge where we had to scale our systems within a very tight cost cap to meet our business needs.\nSo, let’s start with a birds eye view of our architecture.\nRaw : Unflattened, immutable data \nCanonical — Flattened, immutable data along with some additional enriched columns\nDatasets — Datasets created from multiple canonical or raw to serve a very specific use case.\nWe get millions of events every day through our event bus (Kafka) which is persisted in our warehouse with “at least once” guarantee (our bronze/raw layer). This is then ingested, processed and cleaned by automated pipelines and written back as our silver layer of data.\nAfter this, more curated pipelines run which slice, dice, aggregate multiple such silver layer datasets to create our highest quality gold layer datasets. By the end of 2022 we are running nearly ~1000 such pipelines which serve about 3000 of such datasets and crunching 15+ petabytes of data monthly.\nWith more data comes more queries !!\nSo all the above the datasets were getting served to through a single large Trino cluster through Metabase (our serving tool). Soon we realised this single Trino cluster is becoming a bottleneck for two main reasons:\n- Treating all queries the same: All our querying use cases, be it for analytical purposes (by organic users) or doing data transformation or lookup or join during ingestion pipeline in silver / golden layer. (by spark jobs) were both getting served through a single system. This meant that few large queries consumed most of the resources in the cluster. Apart from this, any failure in the queries fired from spark jobs could lead to potential failures in the job and all downstream pipelines got affected and required manual rerun or backfills.\n- Treating all users the same: This meant that a single system was serving exploratory queries fired by data scientists (which in average scanned TB’s of data) vs queries run by PM’s, business stakeholders which only needed to scan a few MB’s. This meant that most users had a degraded user experience.\nHow did we address it ?\nThis was a pretty simple solution. We figured out that we could differentiate our workload based on users and the query patterns into 4 main groups\n- BI users: Our analysts, Data Analysts (DA) and Data Scientists(DS) who would be querying vast amounts of data but are okay with a SLA of a few minutes.\n- Business Stakeholders, PM’s : Users who look into daily reports on top of curated data. Serving them with the best SLA in terms of time was of utmost importance.\n- Ingestion Batch Jobs : Few batch jobs directly queries Trino for running some complex queries for aggregation. These were limited in number, but due to their sheer complexity they needed large clusters and often used to run for more than tens of minutes if not hours.\n- Maintenance and Operational queries : All other queries related to syncing and refreshing of metadata of tables and views. These were high in number but their resource usage was pretty limited.\nWith these categorisation, we broke down our clusters into 4 different clusters\n- BI Trino : For user Group 1. This is our largest cluster.\n- Prime Trino : For serving queries intended for Group 2.\n- Processing Trino : For our batch jobs to use, ie. Group 3.\n- Maintenance Trino : For our operational queries, i.e Group 4.\nNow, this leads to a bunch of questions.\nHow do I know which cluster to use when ?\nShould I even know this differentiation which is done for some optimization ?\nHow do we abstract out these many clusters from the end users?\nEspecially for Group 1 and 2, as these users might have an overlap. An analyst might also want to look into the reports they have made, and vice versa, PM’s might want to deep dive into the data themselves. Now asking them to connect to different clusters to fire a query would be an extreme case of bad user experience.\n“Trino Gateway” comes to the rescue\nFor solving the above issues, we introduced an intelligent proxying layer between our serving layer, i.e Metabase and Trino.\nWith this proxy in place, we could parse the query and its metadata to figure out which query that cluster should be routed to. So",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:53:00Z",
+      "id": "ev_edc8c8e9fd"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://medium.com/rapido-labs/data-platform-rapido-part-ii-self-served-configurable-automated-ingestions-2e35e6fea353",
+      "title": "Data Platform @ Rapido (Part -II) | by Sabyasachi Nandy ...",
+      "snippet": "Data Platform @ Rapido (Part -II)\nSelf Served, Configurable, Automated Ingestions\nBy the end of 2023, our data platform team had already created a framework that allowed users to create data ingestion pipelines by providing configurations (through YAML files) and deploying them automatically. If you haven’t read the Part 1 already, give it a read. It covers the birds eye view of data platform @ Rapido.\nHowever, there were a few shortcomings in the existing framework:\n- Dependency on the Data Platform Team\nDespite the support for pipelines through configuration, users often found it challenging to understand what the various properties meant. Additionally, there was a risk of users committing simple syntactical and semantical errors while writing the YAML files. As a result, all configuration changes had to be validated by the data platform team.\n- Lack of Accountability\nAfter deploying a pipeline, the system lacked the capability to notify users about potential issues related to schema compatibility or overall data quality. This led to prolonged feedback cycles for identifying and resolving pipeline issues.\n- Limited Capability to Manage Existing Pipelines\nThe existing system did not provide a clear way for users to monitor or update their pipelines. Even simple changes to a pipeline required collaboration with the platform team, increasing the cycle time to production.\nGoals for Our New Framework (a.k.a. Sphinx)\nAs a team, we set out to build a truly self-service platform where data producers could independently define their data sources, specify schemas, and create ingestion pipelines via APIs. The platform’s core focus is to ensure reliable data processing while offering robust APIs for enhanced governance and monitoring.\nDriving Principles Behind the Design\n- Truly self served ingestion \nUsers should be able to easily define the “what,” “when,” and “how” of the data to be ingested.\n- Ensure data quality\nBuilt-in validation of schemas during registration. Runtime checks to ensure all incoming data adheres to the registered schema. In case of data quality issues, invalid data should be routed to dead-letter queues, with real-time alerts to notify users enabling easy corrections and replay.\n- First-class support for event-driven architecture at scale\nNative support for consuming data from event streams. Scalable consumers to handle high loads efficiently.\n- REST API-based interaction\nReplace the existing YAML-based system with REST APIs for a more developer-friendly and streamlined experience ensuring the schema adherence and correctness.\n- Support for diverse data sources\nExtend compatibility to handle various data sources (HDFS, CSV’s) beyond event streams, such as Kafka.\nHigh Level System View\nTechnical Capabilities\n- Schema evolution:\nSphinx allows users to evolve schemas over time without downtime, ensuring data integrity and quality. Users can seamlessly add new fields to existing schemas and make forward-compatible changes to existing fields.\n- Supports Change Data Capture (CDC):\nSphinx captures change data events and creates comprehensive events by merging new events with existing ones, resulting in an immutable log of events.\n- Intelligent Transformation:\nSphinx intelligently converts nested data structures into flattened, query-friendly columnar formats. It also partitions data to optimize performance for faster lookups.\n- Enriching Event Streams with Additional Data:\nMost event streams consist of factual data, often requiring enrichment with dimensions. Sphinx supports automatic enrichment by joining event streams with dimension datasets available in the warehouse.\n- Actionable Alerts:\nSphinx automatically notifies users in scenarios such as ingestion DAGs lagging or failing, data drops, or when incompatible data is detected. Notifications include detailed stats to help troubleshoot issues efficiently and recover from it.\nChallenges\n- Scalable, Self-Deployable Consumers:\nAs a first step in the pipeline, once a user registers a Kafka data source with us, we need a plan to automatically add the Kafka topic to our consumer groups. We aimed to eliminate user intervention in this process and ensure it happened instantly. To achieve this, we utilized an open-source Kafka consumer named Secor. These consumers were deployed in our Kubernetes (k8s) cluster with Horizontal Pod Autoscaling (HPA) configured, allowing us to scale based on load. Upon every new registration, the Sphinx service updated the configs of Secor pods. Additionally, we segregated the consumer groups based on domains to distribute the load further. The data consumed here was directly sent to cloud storage.\n- Creation of an immutable log of full events:\nPatching change data into existing events is inherently complex, immutability is a core principle of our system. Instead of updating existing records, we opted to create new records to preserve the entire lifecycle of events in the domain. To achieve this, we fetched the last known state",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:53:00Z",
+      "id": "ev_ae99d0747f"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://deepwiki.com/sebitabravo/rapido-sur/10-database-layer",
+      "title": "Database Layer | sebitabravo/rapido-sur | DeepWiki",
+      "snippet": "Mar 7, 2026 · Database Stack Overview The Rapido Sur system uses PostgreSQL 15 (Alpine) as its relational database, orchestrated through Docker Compose with TypeORM as the Object-Relational Mapping (ORM) layer. The database layer follows a repository pattern where each domain entity has a corresponding TypeORM repository for data access operations.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T10:53:00Z",
+      "id": "ev_ca9a326986"
+    }
+  ],
+  "unknowns": [
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "rapido.bike",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "GCP",
+      "ips": [
+        "34.100.227.7"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"Rapido\" engineering blog database architecture",
+        "\"Rapido\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"Rapido\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"Rapido\" database scaling OR sharding OR outage OR postmortem",
+        "\"Rapido\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 19,
+      "enriched": 6
+    },
+    "relevance_gate": {
+      "before": 20,
+      "after": 5
+    },
+    "raw_signals": 5,
+    "verified_signals": 6,
+    "rejected_signals": 0
+  }
+}

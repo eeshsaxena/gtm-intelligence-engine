@@ -1,0 +1,242 @@
+{
+  "company": "Shiprocket",
+  "domain": "shiprocket.in",
+  "sector": "Logistics SaaS / eCommerce Enablement",
+  "generated_at": "2026-12-04T13:59:03Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "AWS",
+    "cloud_basis": "named in fetched text (AWS) | fingerprint: AWS: 13.200.201.176 (ap-south-1), 13.207.220.171 (ap-south-1), 16.4.176.103 (ap-south-1) | Cloudflare edge (cf-ray) -- CDN, not origin; Server: cloudflare",
+    "databases": [
+      {
+        "name": "MySQL",
+        "managed": "UNKNOWN",
+        "evidence_id": "ev_9c788e19a6"
+      }
+    ],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Uses/mentions MySQL",
+      "quote": "While this setup was great for flexibility and security, managing more than 1,400 MySQL databases with 50,000+ tables became a monumental task for Shiprocket.",
+      "evidence_id": "ev_9c788e19a6",
+      "observed": true,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "MySQL",
+        "database"
+      ]
+    },
+    {
+      "type": "footprint",
+      "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+      "quote": "Resolved IPs: 13.200.201.176, 13.207.220.171, 141.193.213.20, 141.193.213.21, 16.4.176.103, 35.154.198.120, 43.204.72.157, 43.205.165.209. Match: AWS: 13.200.201.176 (ap-south-1), 13.207.220.171 (ap-s",
+      "evidence_id": "ev_ed8b3fe057",
+      "observed": false,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "cloud",
+        "AWS"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 67,
+    "intent": 8,
+    "confidence_label": "High",
+    "confidence_score": 1.0,
+    "priority": "Nurture",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Uses/mentions MySQL",
+          "type": "footprint",
+          "tier": "T1",
+          "recency": 0.6,
+          "contribution": 0.15
+        },
+        {
+          "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+          "type": "footprint",
+          "tier": "T3",
+          "recency": 0.6,
+          "contribution": 0.036
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.85,
+        "scale_stage": 0.75,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 0.3,
+        "cloud": "AWS"
+      },
+      "confidence": {
+        "best_tier": 1.0,
+        "distinct_sources": 2,
+        "corroboration": 0.15,
+        "verified_quote": true,
+        "inferred_only": false
+      },
+      "priority": "intent=8, confidence=High, fit=67"
+    }
+  },
+  "hypotheses": [
+    {
+      "from_state": "Self-managed MySQL/PostgreSQL (EC2/VMs/other cloud)",
+      "to_state": "Amazon Aurora / RDS",
+      "rationale": "Open-source relational engines in use; Aurora/RDS removes operational burden and scales reads."
+    }
+  ],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Shiprocket\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    },
+    {
+      "role": "Head of Data Platform / Infrastructure / SRE Lead",
+      "why": "Feels the operational pain (scaling, reliability) and scopes the technical solution.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Shiprocket\") (\"Data Platform\" OR \"Head of Infrastructure\" OR \"SRE\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"While this setup was great for flexibility and security, managing more than 1,400 MySQL databases with 50,000+ tables became a monumental task for Shiprocket.\" (acme.shiprocket.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "A scoped Aurora/RDS (or DocumentDB/OpenSearch) proof-of-concept + Well-Architected data-layer review.",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Low-priority watch; re-scan for fresh signals before investing rep time.",
+    "timeframe": "re-scan in 60 days"
+  },
+  "summary": "Shiprocket (Logistics SaaS / eCommerce Enablement) shows 2 verified signal(s) relevant to AWS database migration/modernization. Strongest: Uses/mentions MySQL. Cloud footprint: AWS. Priority Nurture (intent 8/100, fit 67/100, confidence High). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://shiprocket.in",
+      "title": "Infrastructure fingerprint for shiprocket.in",
+      "snippet": "Resolved IPs: 13.200.201.176, 13.207.220.171, 141.193.213.20, 141.193.213.21, 16.4.176.103, 35.154.198.120, 43.204.72.157, 43.205.165.209. Match: AWS: 13.200.201.176 (ap-south-1), 13.207.220.171 (ap-south-1), 16.4.176.103 (ap-south-1) | Cloudflare edge (cf-ray) -- CDN, not origin; Server: cloudflare.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T13:59:03Z",
+      "id": "ev_ed8b3fe057"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://acme.shiprocket.com/",
+      "title": "Shiprocket Engineering Blog: Insights on E-commerce Tech ...",
+      "snippet": "A technical tour of the platform that measures — and increasingly assists — how our engineering teams ship software. Every engineering org eventually asks the same questions.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T13:59:03Z",
+      "id": "ev_9b621c50f6"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://fiveanchor.com/blog/shiprocket-data-architecture-orders-shipments-tracking-ndr-reconciliation",
+      "title": "Shiprocket Data Architecture: Orders, Tracking & NDR",
+      "snippet": "Shiprocket data architecture should be designed as more than a collection of API calls. For an ecommerce business, the useful architecture connects sales channels, orders, products, inventory, shipments, courier allocation, AWBs, tracking events, NDR, returns and reconciliation into one consistent operational model.\nShiprocket's public API is REST-based, accepts JSON requests and returns JSON responses, and exposes separate areas for orders, shipments, couriers, tracking, returns and exchanges, products, inventory, channels, pickup addresses and related logistics operations. Shiprocket also provides webhooks for tracking updates. Shiprocket API Documentation\nThe architectural question is therefore not simply how do we connect our store to Shiprocket? It is: where should commerce state live, how should Shiprocket events be normalized, and how should downstream systems consume those events?\nFor an AI-enabled ecommerce infrastructure, the strongest pattern is to treat Shiprocket as a logistics execution system while maintaining a canonical commerce data layer outside it. That layer can then feed ERP, WMS, customer operations, analytics and AI workflows without making every downstream system understand Shiprocket-specific identifiers and payloads.\nWhat Is Shiprocket Data Architecture?\nShiprocket data architecture is the structure used to move, normalize, store and act on ecommerce order and logistics data as it flows between storefronts, marketplaces, ERP or OMS systems, Shiprocket, courier networks and downstream operational systems.\nA useful high-level model is:\n- Sales channels create or update orders.\n- An integration layer validates and normalizes the order.\n- Commerce systems maintain the canonical order, customer, SKU and inventory state.\n- Shiprocket receives the shipping-ready order and manages shipment execution.\n- Shiprocket assigns courier and AWB information and supports pickup, label and manifest workflows.\n- Tracking events return through API calls or webhooks.\n- An event-processing layer normalizes those events into a canonical shipment timeline.\n- ERP, WMS, analytics, customer support and AI workflows consume the normalized state.\nShiprocket's own documentation describes APIs for creating or updating orders, assigning couriers and AWBs, generating pickups, manifests and labels, and retrieving tracking information. Shiprocket API Document Helpsheet\nThe Core Shiprocket Data Architecture\nThe most important design principle is to separate commerce data from logistics execution data. An ecommerce platform may know that an order exists and what the customer purchased. Shiprocket adds the operational logistics state needed to move that order through fulfillment.\nThis separation matters because a shipping provider should not become the accidental master database for every aspect of commerce. If the business later changes shipping providers, adds another 3PL or introduces a second logistics platform, the rest of the architecture should not need to be redesigned.\nThe Main Data Domains\n1. Orders\nThe order is the commercial transaction from which the fulfillment workflow begins. It should contain a stable internal identifier plus the source-channel identifier and any external logistics identifiers.\nUseful order fields include:\n- Canonical order ID\n- Source order ID\n- Sales channel\n- Customer ID\n- Payment method\n- Payment status\n- Order status\n- Order value\n- Currency\n- Billing and shipping references\n- Creation and modification timestamps\nShiprocket's documentation distinguishes the reference order ID supplied by the merchant from the Shiprocket order ID returned by the API. That distinction is important when building integrations because the two identifiers should not be treated as interchangeable. Shiprocket API Documentation\n2. Order Items and SKUs\nAn order should be separated from its individual items. Each order item should reference a canonical SKU or product ID rather than relying exclusively on whatever product identifier happens to be present in a channel payload.\nA normalized order-item model can contain:\n- Order ID\n- SKU\n- Product ID\n- Quantity\n- Unit price\n- Discount\n- Tax\n- Fulfillment quantity\n- Warehouse or fulfillment location\nThis becomes particularly important when inventory, bundles, multi-item orders or partial fulfillment enter the workflow.\n3. Customer and Address Data\nCustomer and address data should be modeled independently from orders because the same customer can place multiple orders and addresses can change between transactions.\nThe architecture should distinguish billing and shipping addresses and retain the address state associated with the transaction. It should also avoid unnecessarily copying sensitive customer information into every downstream system.\n4. Product and Inventory\nProduct data provides the commercial identity of an item, while inventory represents its operational availability. These should not be collapsed into a single entity.\nUseful inventory attributes inclu",
+      "published_date": null,
+      "fetched_at": "2026-12-04T13:59:03Z",
+      "id": "ev_4b02d6eb12"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://acme.shiprocket.com/mysql-databases-in-multi-tenant-architecture/",
+      "title": "Inside Shiprocket: The Genius Behind Managing 1,400 ...",
+      "snippet": "Sep 28, 2024 · In a multi-tenant system, each client operates within their own database schema—a personal data bubble. While this setup was great for flexibility and security, managing more than 1,400 MySQL databases with 50,000+ tables became a monumental task for Shiprocket.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T13:59:03Z",
+      "id": "ev_9c788e19a6"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.shiprocket.in/blog/",
+      "title": "Shiprocket Blog - Ecommerce Shipping and Logistics Tips",
+      "snippet": "For sellers operating outside the big metros, growing a business comes with unique challenges: limited access to capital, managing inventory...\nExplore Article\nExplore our curated selection of top blogs\nThe eCommerce giant, Amazon, is one of the most popular online marketplaces in India. According to Similarweb, Amazon’s India website...",
+      "published_date": null,
+      "fetched_at": "2026-12-04T13:59:03Z",
+      "id": "ev_9594c2bf99"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.shiprocket.in/blog",
+      "title": "Shiprocket blog url",
+      "snippet": "For sellers operating outside the big metros, growing a business comes with unique challenges: limited access to capital, managing inventory...\nExplore Article\nExplore our curated selection of top blogs\nThe eCommerce giant, Amazon, is one of the most popular online marketplaces in India. According to Similarweb, Amazon’s India website...",
+      "published_date": null,
+      "fetched_at": "2026-12-04T13:59:03Z",
+      "id": "ev_3f42077ab6"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.shiprocket.in/careers",
+      "title": "Shiprocket careers url",
+      "snippet": "Title: Page not found - Shiprocket\n\nURL Source: https://www.shiprocket.in/careers\n\nMarkdown Content:\n![Image 13: icon](https://www.shiprocket.in/wp-content/uploads/2023/11/speaker.png) Recharge Now for **₹500**& Get **₹1000*** In Your Wallet. Use Code: **FLAT500** | Limited Period Offer On First Recharge\n\n*T&C Apply.\n\n[Signup Now](https://app.shiprocket.in/newlogin?rel=TopStrip)\n\n[![Image 14: shiprocket_logo](https://sr-website-01.shiprocket.in/sr-website/shiprocket_logo-1-TWLqUy.svg)](https://www.shiprocket.in/)\n\n*   [Products](https://www.shiprocket.in/careers#)\n    *   [![Image 15: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/h1.svg)Shipping](https://www.shiprocket.in/careers#)\n        *   [![Image 16: menuIcon](https://www.shiprocket.in/wp-content/uploads/2023/07/h1.svg)Domestic Shipping Shipping to 19,000+ unique pin codes](https://www.shiprocket.in/shipping/)\n        *   [![Image 17: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/h4.svg)Cargo Shipping Nationwide B2B & bulk shipping](https://cargo.shiprocket.in/)\n        *   [![Image 18: menuIcon](https://www.shiprocket.in/wp-content/uploads/2023/07/h6.svg)Quick Speedy local deliveries at low costs](https://www.shiprocket.in/quick/)\n        *   [![Image 19: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/h11.svg)Fulfillment Warehousing, packaging & shipping services](https://fulfillment.shiprocket.in/)\n\n    *   [![Image 20: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/menu-icon-product-9.svg)CROSS-BORDER](https://www.shiprocket.in/careers#)\n        *   [![Image 21: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/ShipX.svg)ShipX Shipping to 220+ countries & territories](https://www.shiprocket.in/x/)\n        *   [![Image 22: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/cargox.svg)CargoX Cross-border B2B & bulk shipping](https://www.shiprocket.in/x/cargox/)\n        *   [![Image 23: menuIcon](https://www.shiprocket.in/wp-content/uploads/2026/08/OceanXIcon.svg)OceanX Seamless FCL & LCL ocean freight](https://xborder.shiprocket.in/marine)\n        *   [![Image 24: menuIcon](https://www.shiprocket.in/wp-content/uploads/2026/08/connectIcon.svg)Connect Send personal packages worldwide, hassle-free](https://www.shiprocket.in/x/connect/)\n\n    *   [GROWTH & MARKETING](https://www.shiprocket.in/careers#)\n        *   [![Image 25: menuIcon](https://www.shiprocket.in/wp-content/uploads/2026/07/favicon.png)fastrr By Shiprocket India's first AI Native Pre-Order Suite](https://www.fastrr.ai/)\n        *   [![Image 26: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/05/promise-02-svg.svg)Promise EDD and trust badges for eCommerce](https://www.shiprocket.in/promise/)\n        *   [![Image 27: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/SR-Quick-Icon.svg)ONDC Enhanced digital visibility with ONDC](https://sell.shiprocket.in/)\n\n    *   [FINANCIAL SERVICES](https://www.shiprocket.in/careers#)\n        *   [![Image 28: menuIcon](https://www.shiprocket.in/wp-content/uploads/2023/07/h3.svg)Capital Financial services support](https://www.shiprocket.in/capital/)\n        *   [![Image 29: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/CREDIT-SCORE-1.svg)Credit Score Credit score for free](https://capital-web.shiprocket.in/check-score/?utm_source=Webpush&utm_medium=Manual-Adhoc&utm_content=crif_credit_score&utm_term=cw_all_prods_option)\n\n    *   [AI ENABLED PRODUCTS](https://www.shiprocket.in/careers#)\n        *   [![Image 30: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/sense-.svg)Sense Turning Data into Power with APIs](https://www.shiprocket.in/sense/)\n        *   [![Image 31: menuIcon](https://www.shiprocket.in/wp-content/uploads/2025/11/ai-voice-icon.svg)Voice AI Build voice into anything you create](https://www.twentytwo.in/)\n        *   [![Image 32: menuIcon](https://www.shiprocket.in/wp-content/uploads/2024/11/SR-Trends-Icon.svg)Trends Consumer Behaviour and eCommerce Analytics](https://trends.shiprocket.in/)\n\n    *   [VALUE ADDED SERVICES](https://www.shiprocket.in/careers#)\n        *   [Delivery Boost](https://www.shiprocket.in/delivery-boost/)\n        *   [Dark Stores](https://www.shiprocket.in/dark-store-services-in-india/)\n        *   [Delight Tracking](https://www.shiprocket.in/delight-tracking/)\n        *   [Instant COD](https://www.shiprocket.in/instant-cod/)\n        *   [Instant Pick Up](https://www.shiprocket.in/instant-pickup-services/)\n        *   [Shiprocket Prime](https://www.shiprocket.in/prime/)\n        *   [Omuni](https://omuni.com/)\n        *   [Packaging](https://packaging.shiprocket.in/)\n        *   [Co-Pilot](https://copilot.shiprocket.in/)\n        *   [Returns Management](https://www.shiprocket.in/post-purchase-tracking/)\n\n*   [Platform](https://www.shiprocket.in/careers#)\n    *   [Features](https://www.shiprocket.in/careers#)\n        *   [![Image 33: menuIcon](https://www.shiprocket.in/wp-conten",
+      "published_date": null,
+      "fetched_at": "2026-12-04T13:59:03Z",
+      "id": "ev_c5033322bd"
+    }
+  ],
+  "unknowns": [
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "shiprocket.in",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "AWS",
+      "ips": [
+        "13.200.201.176",
+        "13.207.220.171",
+        "141.193.213.20",
+        "141.193.213.21",
+        "16.4.176.103",
+        "35.154.198.120"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"Shiprocket\" engineering blog database architecture",
+        "\"Shiprocket\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"Shiprocket\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"Shiprocket\" database scaling OR sharding OR outage OR postmortem",
+        "\"Shiprocket\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 19,
+      "enriched": 5
+    },
+    "relevance_gate": {
+      "before": 22,
+      "after": 7
+    },
+    "raw_signals": 1,
+    "verified_signals": 2,
+    "rejected_signals": 0
+  }
+}

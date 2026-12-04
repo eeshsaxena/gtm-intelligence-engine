@@ -1,0 +1,191 @@
+{
+  "company": "Practo",
+  "domain": "practo.com",
+  "sector": "HealthTech / Digital Health",
+  "generated_at": "2026-12-04T14:00:11Z",
+  "engine_version": "0.1.0",
+  "extractor": "heuristic",
+  "footprint": {
+    "cloud": "AWS",
+    "cloud_basis": "named in fetched text (AWS) | fingerprint: AWS: 13.232.184.38 (ap-south-1)",
+    "databases": [],
+    "managed_posture": "UNKNOWN"
+  },
+  "signals": [
+    {
+      "type": "footprint",
+      "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+      "quote": "Resolved IPs: 13.232.184.38, 49.44.194.120, 49.44.194.129. Match: AWS: 13.232.184.38 (ap-south-1).",
+      "evidence_id": "ev_81b209839d",
+      "observed": false,
+      "strength": 0.5,
+      "signal_date": null,
+      "verified": true,
+      "tags": [
+        "cloud",
+        "AWS"
+      ]
+    }
+  ],
+  "scores": {
+    "fit": 63,
+    "intent": 2,
+    "confidence_label": "Low",
+    "confidence_score": 0.35,
+    "priority": "Nurture",
+    "breakdown": {
+      "intent_contributions": [
+        {
+          "claim": "Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint)",
+          "type": "footprint",
+          "tier": "T3",
+          "recency": 0.6,
+          "contribution": 0.036
+        }
+      ],
+      "fit": {
+        "data_intensity": 0.75,
+        "scale_stage": 0.75,
+        "aws_affinity": 0.5,
+        "non_aws_footprint": 0.3,
+        "cloud": "AWS"
+      },
+      "confidence": {
+        "best_tier": 0.4,
+        "distinct_sources": 1,
+        "corroboration": 0.0,
+        "verified_quote": true,
+        "inferred_only": true
+      },
+      "priority": "intent=2, confidence=Low, fit=63"
+    }
+  },
+  "hypotheses": [],
+  "personas": [
+    {
+      "role": "CTO / VP Engineering",
+      "why": "Owns strategic cloud & data-architecture decisions; entry point for a migration conversation.",
+      "name": "UNKNOWN",
+      "linkedin_search": "site:linkedin.com/in (\"Practo\") (\"CTO\" OR \"VP Engineering\" OR \"Head of Engineering\")"
+    }
+  ],
+  "playbook": {
+    "hook": "Open on their own words: \"Resolved IPs: 13.232.184.38, 49.44.194.120, 49.44.194.129. Match: AWS: 13.232.184.38 (ap-south-1).\" (practo.com). Tie it to the cost/operational upside of AWS managed databases.",
+    "discovery_questions": [
+      "What does your primary transactional data store look like today, and who operates it?",
+      "Where does database scaling or reliability hurt most right now (reads, writes, failover, cost)?",
+      "Is any part of the stack on a cloud other than AWS, and is consolidation on the table?",
+      "What would make a managed-database move worth the switching cost this year?"
+    ],
+    "aws_entry_offer": "A short discovery call + Well-Architected data-layer review to qualify the opportunity.",
+    "objections": [
+      "\"We just migrated / we're happy\" -> reframe to optimization (cost, Aurora Serverless, right-sizing).",
+      "\"Migrations are risky\" -> AWS DMS + phased cut-over + MAP funding de-risks it.",
+      "\"No bandwidth\" -> start with a scoped PoC on one service, not a big-bang move."
+    ],
+    "next_action": "Low-priority watch; re-scan for fresh signals before investing rep time.",
+    "timeframe": "re-scan in 60 days"
+  },
+  "summary": "Practo (HealthTech / Digital Health) shows 1 verified signal(s) relevant to AWS database migration/modernization. Strongest: Hosting infrastructure appears to be AWS (inferred from DNS/IP-range fingerprint). Cloud footprint: AWS. Priority Nurture (intent 2/100, fit 63/100, confidence Low). See hypotheses and playbook for how to act.",
+  "evidence": [
+    {
+      "source_type": "fingerprint",
+      "tier": "T3",
+      "url": "https://practo.com",
+      "title": "Infrastructure fingerprint for practo.com",
+      "snippet": "Resolved IPs: 13.232.184.38, 49.44.194.120, 49.44.194.129. Match: AWS: 13.232.184.38 (ap-south-1).",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:00:11Z",
+      "id": "ev_81b209839d"
+    },
+    {
+      "source_type": "search",
+      "tier": "T1",
+      "url": "https://practo.github.io/",
+      "title": "Practo Engineering Blog",
+      "snippet": "Nov 6, 2015 · At Practo we’re constantly looking for ways to improve user experience. A major part of it is ensuring that all our services are responsive and highly available.",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:00:11Z",
+      "id": "ev_0c8b132314"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://medium.com/practo-engineering",
+      "title": "Practo Engineering - Medium",
+      "snippet": "Medium Practo Engineering Sitemap Open in app Sign up Sign in Medium Logo Get app Write Search Sign up Sign in Practo Engineering 621 followers · 4 editors History Careers Help Status About Careers Press Blog Store Privacy Rules Terms Text to speech",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:00:11Z",
+      "id": "ev_435a43c672"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://medium.com/practo-engineering/tagged/database",
+      "title": "Database – Practo Engineering – Medium",
+      "snippet": "Title: Practo Engineering\n\nURL Source: https://medium.com/practo-engineering/tagged/database\n\nFinal URL: https://medium.com/practo-engineering/all?topic=database\n\nMarkdown Content:\n### Your Privacy Choices\n\nWe and our vendors use technology that collects data about your use of Medium so we can improve and personalize our products and services, for analytics and marketing, and to fulfill your requests. We may also share this information with marketing vendors, social media companies, and analytics partners. By using Medium, you acknowledge and agree to our Terms of Use. To learn more about our privacy practices review our [Privacy Policy](https://medium.com/policy/medium-privacy-policy-f03bf92035c9). P lease review your choices.\n\nAccept All Do Not Sell or Share My Personal Information\n\n[](https://www.ketch.com/?utm_campaign=customer%20banner&utm_source=ketchcookiebanner&utm_medium=banner&org=medium)\n\n[Sitemap](https://medium.com/sitemap/sitemap.xml)\n\n[Open in app](https://play.google.com/store/apps/details?id=com.medium.reader&referrer=utm_source%3DmobileNavBar&source=---publication_layout_nav--------------------------------------------)\n\nSign up\n\n[Sign in](https://medium.com/m/signin?operation=login&redirect=https%3A%2F%2Fmedium.com%2Fpracto-engineering%2Fall&source=login---publication_layout_nav-----------------------global_nav---------------------)\n\n[](https://medium.com/?source=---publication_layout_nav--------------------------------------------)\n\nGet app\n\n[Write](https://medium.com/m/signin?operation=register&redirect=https%3A%2F%2Fmedium.com%2Fnew-story&source=---publication_layout_nav-----------------------new_post_topnav---------------------)\n\n[Search](https://medium.com/search?publication=practo-engineering&source=---publication_layout_nav--------------------------------------------)\n\nSign up\n\n[Sign in](https://medium.com/m/signin?operation=login&redirect=https%3A%2F%2Fmedium.com%2Fpracto-engineering%2Fall&source=login---publication_layout_nav-----------------------global_nav---------------------)\n\n![Image 1: Unknown user](https://miro.medium.com/v2/resize:fill:64:64/1*dmbNkD5D-u45r44go_cf0g.png)\n\n## Latest\n\nAll topics\n\nAll years\n\nLatest\n\n## No stories found matching these filters\n\nPlease try adjusting your filters to see more stories.\n\n[Help](https://help.medium.com/hc/en-us)\n\n[Status](https://status.medium.com/)\n\n[About](https://medium.com/about?autoplay=1)\n\n[Careers](https://medium.com/jobs-at-medium/work-at-medium-959d1a85284e)\n\n[Press](https://medium.com/@MediumStaff/medium-press-kit-ebf013f55256)\n\n[Blog](https://blog.medium.com/)\n\n[Store](https://medium.com/store)\n\n[Privacy](https://policy.medium.com/medium-privacy-policy-f03bf92035c9)\n\n[Rules](https://policy.medium.com/medium-rules-30e5502c4eb4)\n\n[Terms](https://policy.medium.com/medium-terms-of-service-9db0094a1e0f)\n\n[Text to speech](https://speechify.com/medium)\n\nPersonal Data preferences\n",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:00:11Z",
+      "id": "ev_d1ffcbe848"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.practo.com/company/blog",
+      "title": "Practo blog url",
+      "snippet": "Title: 404 Error Page\n\nURL Source: https://www.practo.com/company/blog\n\nWarning: Target URL returned error 404: Not Found\n\nMarkdown Content:\n[](https://www.practo.com/)\n\n[About Company](https://www.practo.com/company/about \"About Practo\")\n\n[Guiding Principles](https://www.practo.com/company/guiding-principles \"Guiding Principles\")\n\n[Data Security](https://www.practo.com/company/security \"Data Security\")\n\n[Careers](https://www.practo.com/careers \"Careers\")\n\n[Download the app Faster & complete healthcare experience](https://practo.onelink.me/1025359428?pid=web&c=hamburger \"Download the app\")\n\n[Practo for Patients](https://www.practo.com/ \"Practo Home Page\")\n\n[Practo for Providers](https://www.practo.com/providers)\n\n[Help](https://www.practo.com/company/blog#)\n\n[Contact us](https://www.practo.com/providers)\n\n[Terms of service](https://www.practo.com/providers)\n\n[](https://www.practo.com/)\n\n[About Practo](https://www.practo.com/company/about \"About Company\")\n\n[Guiding Principles](https://www.practo.com/company/guiding-principles \"Guiding Principles\")\n\n[Data Security](https://www.practo.com/company/security \"Data Security\")\n\n[Careers](https://www.practo.com/careers \"Careers\")\n\n[For Patients](https://www.practo.com/ \"Practo Home Page\")\n\n[For Providers](https://www.practo.com/providers \"Practo for Providers\")\n\n![Image 1: Sorry! We couldn't find what you were looking for](https://www.practo.com/providers/static/images/error.svg)\n\n# Sorry! We couldn't find what you were looking for\n\n[Go to practo.com homepage](https://www.practo.com/)\n\n###### Practo\n\n[About](https://www.practo.com/company/about \"About\")\n\n[Guiding Principles](https://www.practo.com/company/guiding-principles \"Guiding Principles\")\n\n[Careers](https://www.practo.com/company/careers \"Careers\")\n\n[Press](https://www.practo.com/company/press \"Press\")\n\n[Contact](https://www.practo.com/company/contact \"Contact\")\n\n[Blog](https://blog.practo.com/ \"Blog\")\n\n###### For patients\n\n[Ask free health questions](https://www.practo.com/consult/direct/new_consultation \"Ask free health questions\")\n\n[Search for doctors](https://www.practo.com/bangalore/doctors \"Search for doctors\")\n\n[Search for clinics](https://www.practo.com/bangalore/doctors \"Search for clinics\")\n\n[Read health articles](https://www.practo.com/healthfeed \"Read health articles\")\n\n[Read about medicines](https://www.practo.com/medicine-info \"Read about medicines\")\n\n[Consult a doctor](https://www.practo.com/consult?source=Footer-ConsultFeed \"Consult a doctor\")\n\n[Order medicines](https://www.practo.com/order \"Order medicines\")\n\n[Health app](https://www.practo.com/health-app \"Health app\")\n\n###### For doctors\n\n[Practo Consult](https://www.practo.com/providers/doctors/consult \"Practo Consult\")\n\n[Practo Health Feed](https://www.practo.com/providers/doctors/health-feed \"Practo Health Feed\")\n\n[Practo Profile](https://www.practo.com/providers/doctors/profile \"Practo Profile\")\n\n[Practo Pro App](https://www.practo.com/practo-pro-app \"Practo Pro App\")\n\n###### For clinics\n\n[Practo Prime](https://www.practo.com/providers/prime \"Practo Prime\")\n\n[Ray by Practo](https://www.practo.com/providers/clinics/ray \"Ray by Practo\")\n\n[Practo Reach](https://www.practo.com/providers/clinics/reach \"Practo Reach\")\n\n###### For hospitals\n\n[Practo Prime](https://www.practo.com/providers/prime \"Practo Prime\")\n\n[Insta by Practo](https://www.practo.com/providers/hospitals/insta \"Insta by Practo\")\n\n[Qikwell by Practo](https://www.practo.com/providers/hospitals/qikwell \"Qikwell by Practo\")\n\n[Practo Profile](https://www.practo.com/providers/hospitals/profile \"Practo Profile\")\n\n[Practo Reach](https://www.practo.com/providers/hospitals/reach \"Practo Reach\")\n\n###### More\n\n[Help](https://help.practo.com/ \"Help\")\n\n[Developers](https://developers.practo.com/ \"Developers\")\n\n[Privacy Policy](https://www.practo.com/company/privacy \"Privacy Policy\")\n\n[Terms & Conditions](https://www.practo.com/company/terms \"Terms & Conditions\")\n\n[Subscribers](https://www.practo.com/company/subscribers \"Subscribers\")\n\n[Sitemap](https://www.practo.com/providers/sitemap \"Sitemap\")\n\n###### Social\n\n[Facebook](https://www.facebook.com/practo \"Facebook\")\n\n[Twitter](https://twitter.com/Practo \"Twitter\")\n\n[LinkedIn](https://www.linkedin.com/company/practo-technologies-pvt-ltd \"LinkedIn\")\n\n[YouTube](https://www.youtube.com/user/PractoSupport \"YouTube\")\n\n[GitHub](https://github.com/practo \"GitHub\")\n\nIndia\n*    India \n*    Indonesia (English) \n*    Indonesia (Bahasa) \n*    Philippines \n*    Singapore \n\nCopyright © 2017, Practo. All rights reserved.\n",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:00:11Z",
+      "id": "ev_52126cb6e5"
+    },
+    {
+      "source_type": "blog",
+      "tier": "T1",
+      "url": "https://www.practo.com/company/careers",
+      "title": "Practo careers url",
+      "snippet": "Title: Careers at Our Company — Join Our Team\n\nURL Source: https://www.practo.com/company/careers\n\nFinal URL: https://practo.app.param.ai/jobs/\n\nWarning: This page maybe not yet fully loaded, consider explicitly specify a timeout.\n\nMarkdown Content:\nShowing 0 job openings\n\n# Nothing here...\n\nMaybe try a different keyword?\n\nPowered by\n\n[![Image 1: Param ai logo](blob:http://localhost/40a9754ae434acf46c1b361174f9a413)](http://param.ai/)\n",
+      "published_date": null,
+      "fetched_at": "2026-12-04T14:00:11Z",
+      "id": "ev_0298122640"
+    }
+  ],
+  "unknowns": [
+    "No specific database engines identified from public sources.",
+    "Decision-maker names are not publicly verified; personas + suggested searches provided instead."
+  ],
+  "rejected_claims": [],
+  "collection_log": {
+    "domain": "practo.com",
+    "llm_available": false,
+    "fingerprint": {
+      "cloud": "AWS",
+      "ips": [
+        "13.232.184.38",
+        "49.44.194.120",
+        "49.44.194.129"
+      ]
+    },
+    "ats": {
+      "boards": [],
+      "jobs_kept": 0
+    },
+    "search": {
+      "queries": [
+        "\"Practo\" engineering blog database architecture",
+        "\"Practo\" tech stack postgres OR mysql OR mongodb OR cassandra",
+        "\"Practo\" AWS OR GCP OR Azure cloud infrastructure",
+        "\"Practo\" database scaling OR sharding OR outage OR postmortem",
+        "\"Practo\" hiring \"data platform\" OR DBA OR \"site reliability\""
+      ],
+      "results": 18,
+      "enriched": 4
+    },
+    "relevance_gate": {
+      "before": 21,
+      "after": 6
+    },
+    "raw_signals": 0,
+    "verified_signals": 1,
+    "rejected_signals": 0
+  }
+}
